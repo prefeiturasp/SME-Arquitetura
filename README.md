@@ -1,8 +1,6 @@
 # SME-Arquitetura
 
-### Tasks e Evoluções
+## Seções
 
-[17831 - Estudo de Relatórios Independentes com JSON e API](Tasks/17831)
-
-[17917 - Organização dos ambientes](Tasks/17917)
+[Tasks, Estudos e Evoluções](Tasks)
 
