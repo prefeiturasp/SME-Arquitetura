@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ConselhoClasse" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5b7b40f2-5361-4f9e-95a6-7f51b83a4bda">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SGPDataAdapter.xml"/>
+	<queryString language="json">
+		<![CDATA[RelatorioConselhoClasse]]>
+	</queryString>
+	<field name="alunoNome" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoNome"/>
+		<fieldDescription><![CDATA[alunoNome]]></fieldDescription>
+	</field>
+	<field name="alunoNumero" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoNumero"/>
+		<fieldDescription><![CDATA[alunoNumero]]></fieldDescription>
+	</field>
+	<field name="alunoDataDeNascimento" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoDataDeNascimento"/>
+		<fieldDescription><![CDATA[alunoDataDeNascimento]]></fieldDescription>
+	</field>
+	<field name="alunoCodigoEol" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoCodigoEol"/>
+		<fieldDescription><![CDATA[alunoCodigoEol]]></fieldDescription>
+	</field>
+	<field name="alunoSituacao" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoSituacao"/>
+		<fieldDescription><![CDATA[alunoSituacao]]></fieldDescription>
+	</field>
+	<field name="alunoFrequenciaGlobal" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoFrequenciaGlobal"/>
+		<fieldDescription><![CDATA[alunoFrequenciaGlobal]]></fieldDescription>
+	</field>
+	<field name="alunoParecerConclusivo" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="alunoParecerConclusivo"/>
+		<fieldDescription><![CDATA[alunoParecerConclusivo]]></fieldDescription>
+	</field>
+	<field name="bimestre" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="bimestre"/>
+		<fieldDescription><![CDATA[bimestre]]></fieldDescription>
+	</field>
+	<field name="componentesComNota" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="componentesComNota"/>
+		<fieldDescription><![CDATA[componentesComNota]]></fieldDescription>
+	</field>
+	<field name="listaComponenteSemNota" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="listaComponenteSemNota"/>
+		<fieldDescription><![CDATA[listaComponenteSemNota]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="40" splitType="Stretch">
+			<subreport>
+				<reportElement x="-20" y="0" width="595" height="40" uuid="cd2e655b-5d87-459d-a016-9b517e518009"/>
+				<subreportParameter name="net.sf.jasperreports.json.source">
+					<subreportParameterExpression><![CDATA[$P{REPORT_DATA_SOURCE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{REPORT_DATA_SOURCE}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["CabecalhoSGP.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="67" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="1" width="213" height="23" uuid="d3d399f6-71fc-4a94-b644-296df5f3f2fb"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="214" y="1" width="183" height="23" uuid="c5bb8338-58d0-4542-b071-dee78a166edb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="397" y="1" width="157" height="23" uuid="08d06f13-6b9b-4501-aeac-9a7f5ce2f3b9">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="397" y="21" width="157" height="23" uuid="6eda0522-5136-4540-9071-4d6763f1be32">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="214" y="21" width="183" height="23" uuid="b416e25f-b0e2-4f11-a458-fe5a8232be9a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="1" y="21" width="213" height="23" uuid="8bc95314-7cdb-44b9-9c7d-e751d737913f"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="21" width="60" height="23" uuid="35aaad64-8a0a-4883-bca8-c98c54139681">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[SITUAÇÃO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="217" y="1" width="124" height="23" uuid="b2fa1628-dbf7-49d5-9dfb-27e86a1ac8f4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DATA DE NASCIMENTO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="1" width="70" height="23" uuid="1602d039-c479-4b1a-aaf8-07093a87b2d1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[CÓDIGO EOL:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="217" y="21" width="124" height="23" uuid="3e287132-59fe-47d4-a993-0514436a90b5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[FREQUENCIA GLOBAL:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="1" y="1" width="213" height="20" uuid="4e313cd2-2a60-4e27-a994-bb5e8ff0dc25">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alunoNome} + " Nº " + $F{alunoNumero}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="59" y="21" width="154" height="23" uuid="94275b2a-fa77-4afc-ba53-998937ea17f1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alunoSituacao}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="335" y="1" width="62" height="20" uuid="ecfce2ab-c89a-476c-8569-337d64e6dc01">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alunoDataDeNascimento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="335" y="22" width="62" height="22" uuid="7b36b566-a8e4-403d-98a5-3ed217efaebf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alunoFrequenciaGlobal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="470" y="1" width="84" height="20" uuid="5dc4e7d6-a978-42ea-bf95-6d75ca245785">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alunoFrequenciaGlobal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="397" y="23" width="157" height="23" uuid="a23779e3-5668-444a-9285-20d451b1a291">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{alunoParecerConclusivo}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="1" y="44" width="553" height="23" uuid="f6659384-5f73-4877-b9a6-3c1d1abe6e79">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<textField>
+				<reportElement x="1" y="44" width="553" height="23" uuid="ed1fc498-5c07-4bbf-a06b-4cb376a9ed3e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{bimestre}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="120" splitType="Stretch">
+			<subreport>
+				<reportElement x="-20" y="0" width="595" height="40" uuid="6bb723e1-5178-46e9-9af8-16ab70f438b8"/>
+				<subreportExpression><![CDATA["ComponenteComNota.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="-20" y="40" width="595" height="40" uuid="c42d45c9-9cfd-41d3-971a-464cb3fdcf78"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["ComponenteSemNota.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="-20" y="80" width="595" height="40" uuid="63ab2e5f-ce1a-46ee-8573-ead1ef996444"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["RecomendacoesConselhoClasse.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField>
+				<reportElement x="431" y="23" width="70" height="30" uuid="353291b1-378c-4252-850c-34cff5c47099"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="501" y="23" width="54" height="30" uuid="cf407df6-c003-4662-b3ee-d836954705dc"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" de " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

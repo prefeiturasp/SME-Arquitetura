@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ComponenteSemNota" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3254812e-40e5-4b38-94da-8243692269f4">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ComponenteSemNotaAdapterSGP"/>
+	<queryString language="json">
+		<![CDATA[relatorioConselhoDeClasse.listaComponenteSemNota]]>
+	</queryString>
+	<field name="grupoMatriz" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="grupoMatriz"/>
+		<fieldDescription><![CDATA[grupoMatriz]]></fieldDescription>
+	</field>
+	<field name="componente" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="componente"/>
+		<fieldDescription><![CDATA[componente]]></fieldDescription>
+	</field>
+	<field name="faltas" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="faltas"/>
+		<fieldDescription><![CDATA[faltas]]></fieldDescription>
+	</field>
+	<field name="frequencia" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="frequencia"/>
+		<fieldDescription><![CDATA[frequencia]]></fieldDescription>
+	</field>
+	<group name="grupoMatriz">
+		<groupExpression><![CDATA[$F{grupoMatriz}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="23">
+			<rectangle>
+				<reportElement x="0" y="0" width="197" height="23" backcolor="#F3F3F3" uuid="5af06cbc-9c85-4943-bc7a-4557d299a462">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="197" y="0" width="196" height="23" backcolor="#F3F3F3" uuid="b7f14377-b7bf-4cf8-847b-40cb9858f0ea">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="393" y="0" width="161" height="23" backcolor="#F3F3F3" uuid="fff94652-4626-4b7f-9cdd-a6c4dcbbac42">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="197" y="0" width="196" height="23" backcolor="#F3F3F3" uuid="22b449dc-ea35-4ed4-bd76-d1dd831d5f9d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[FALTAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="393" y="0" width="161" height="23" backcolor="#F3F3F3" uuid="3b9d0587-a536-4204-af38-e00ec8d83116">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[% FREQ.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="0" width="197" height="23" uuid="a33c6610-cc45-45bd-829d-f0358a5f3a79">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6b2e5d13-99be-4147-9b42-7038631d3b33"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph firstLineIndent="0" leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{grupoMatriz}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<rectangle>
+				<reportElement x="197" y="0" width="196" height="20" backcolor="#FFFFFF" uuid="65fb26e5-ca09-4771-8eb6-7683421c115b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="393" y="0" width="161" height="20" backcolor="#FFFFFF" uuid="455e21b0-e063-4d0b-b21c-a9779cffa074">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="0" width="197" height="20" backcolor="#FFFFFF" uuid="da037d2b-912c-4f2d-8126-6b508a4309ac">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="0" width="197" height="20" uuid="52d4d2a4-546d-4051-8618-c62588aa6b4c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e0938cf2-613d-4162-bffe-d7452ab3e81a"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{componente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="197" y="0" width="196" height="20" uuid="c0f110bf-c6c5-458f-9b14-459de7c519f3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c13214b1-62d8-4c11-b56c-026ed5a729be"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faltas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="393" y="0" width="161" height="20" uuid="0cd2581d-4e4e-43db-910b-ade011b608aa">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a7379989-7b6d-4b73-b95a-f69b566da8fb"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{frequencia}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

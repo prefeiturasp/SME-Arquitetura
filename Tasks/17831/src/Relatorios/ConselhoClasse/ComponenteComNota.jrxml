@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ComponenteComNota" pageWidth="595" pageHeight="842" whenNoDataType="NoPages" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="b128e719-8e40-4dd4-91ff-3f71707e2bb0">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ComponenteNotaDataAdapter"/>
+	<queryString language="json">
+		<![CDATA[relatorioConselhoDeClasse.componentesComNota]]>
+	</queryString>
+	<field name="componente" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="componente"/>
+		<fieldDescription><![CDATA[componente]]></fieldDescription>
+	</field>
+	<field name="notaConceito" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="notaConceito"/>
+		<fieldDescription><![CDATA[notaConceito]]></fieldDescription>
+	</field>
+	<field name="notaPosConselho" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="notaPosConselho"/>
+		<fieldDescription><![CDATA[notaPosConselho]]></fieldDescription>
+	</field>
+	<field name="aulas" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="aulas"/>
+		<fieldDescription><![CDATA[aulas]]></fieldDescription>
+	</field>
+	<field name="faltas" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="faltas"/>
+		<fieldDescription><![CDATA[faltas]]></fieldDescription>
+	</field>
+	<field name="ausenciasCompensadas" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="ausenciasCompensadas"/>
+		<fieldDescription><![CDATA[ausenciasCompensadas]]></fieldDescription>
+	</field>
+	<field name="frequencia" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="frequencia"/>
+		<fieldDescription><![CDATA[frequencia]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="23" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="0" width="110" height="23" backcolor="#F3F3F3" uuid="b3455fa5-fbf5-437c-8c16-c8f2a9c6058d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="111" y="0" width="79" height="23" backcolor="#F3F3F3" uuid="dca85fd3-d562-49f2-9ac8-a1f547a0c1f4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="1" y="0" width="110" height="23" backcolor="#F3F3F3" uuid="71d6eb6f-23e7-4e63-8c9f-ced67228ff5f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[COMPONENTE]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="190" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="914986a5-88b8-4c3d-b81e-cda1cd28184a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="265" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="3d224b8d-c3dd-4cc4-9e26-96ce1c41ab55">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="265" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="a7427e21-2c55-4404-915b-21df02f0caa3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[AULAS]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="340" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="137fe84e-ac75-47fb-8550-ecd368008e4f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="415" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="01de2406-34a7-475b-ad2c-967f86edaf5d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="489" y="0" width="65" height="23" backcolor="#F3F3F3" uuid="35c5c747-a586-4955-b098-abd53f858cd3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="111" y="0" width="78" height="23" backcolor="#F3F3F3" uuid="7a076855-d8d7-4630-8159-66dd0b0f254b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[NOTA/CONCEITO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="414" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="db186c53-8f88-4b6e-8413-e41b92a75dac">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[AUSÊNCIAS COMPENSADAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="190" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="b354e6b0-cd08-4bb3-9fb9-d85200393a9a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[NOTA PÓS-CONSELHO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="341" y="0" width="75" height="23" backcolor="#F3F3F3" uuid="4e862050-2c39-42c4-8c7a-f775ace7ffd8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[FALTAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="490" y="0" width="65" height="23" backcolor="#F3F3F3" uuid="29c9e15f-e156-4a3d-a2dc-dc4370c19348">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[%FREQ.]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Prevent">
+			<rectangle>
+				<reportElement x="111" y="0" width="79" height="20" backcolor="#FFFFFF" uuid="c0b4679e-bafb-4112-a10a-6725f993aced">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="190" y="0" width="75" height="20" backcolor="#FFFFFF" uuid="8dcce45c-5088-4eb5-940c-80ddfb6ce132">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="265" y="0" width="75" height="20" backcolor="#FFFFFF" uuid="205384fa-b359-4450-a96b-ad5a47d5ac01">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="340" y="0" width="75" height="20" backcolor="#FFFFFF" uuid="149093a7-2b6e-4f13-8942-a12dac9cda93">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="415" y="0" width="75" height="20" backcolor="#FFFFFF" uuid="217bb029-b587-4b64-b224-56f75d738277">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="489" y="0" width="65" height="20" backcolor="#FFFFFF" uuid="8d414ad4-e2f6-4620-a165-06d7460ded9d"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="1" y="0" width="110" height="20" backcolor="#FFFFFF" uuid="38b358f2-4db0-4578-b53e-4eceda9ab3ef">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<textField>
+				<reportElement x="1" y="0" width="110" height="20" uuid="c03d362f-f9b4-42c5-af37-0a36f2227145">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{componente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="190" y="0" width="75" height="20" uuid="03f2ebd7-15dc-439e-b408-56bf50cb279d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{notaPosConselho}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="265" y="0" width="75" height="20" uuid="57a58153-7fe6-4aaa-bdfc-5d221a42519c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{aulas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="0" width="75" height="20" uuid="1bf5df86-cd81-4cf1-9e44-0a24683c1775">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faltas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="414" y="0" width="75" height="20" uuid="5e17c12f-6933-436d-b00d-4f717dc7f0c0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{ausenciasCompensadas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="111" y="0" width="79" height="20" uuid="aa552502-ac03-4f19-9cbc-ac7b3ab593a0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{notaConceito}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="490" y="0" width="65" height="20" uuid="c1ce0b90-f117-4184-8a64-ce1255ca2419">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{frequencia}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,187 @@
+{
+   "RelatorioConselhoClasse": {
+      "cabecalho": {
+         "titulo": "Conselho de Classe",
+         "dre": "DRE Goiania",
+         "ue": "Escola Estadual Goiania",
+         "turma": "2A",
+         "data": "27/05/2020"
+      },
+      "alunoNome": "Alexsander Silva Soares Camargo",
+      "alunoNumero": "1",
+      "alunoDataDeNascimento": "06/03/1197",
+      "alunoCodigoEol": "000001",
+      "alunoSituacao": "Matriculado em 04/02/2019",
+      "alunoFrequenciaGlobal": "96%",
+      "alunoParecerConclusivo": "Aprovado pelo Conselho",
+      "bimestre": "1 Bimestre",
+      "componentesComNota": [
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         },
+         {
+            "componente": "Lingua Portuguesa",
+            "notaConceito": "5",
+            "notaPosConselho": "5",
+            "aulas": "9",
+            "faltas": "9",
+            "ausenciasCompensadas": "2",
+            "frequencia": "47%"
+         }
+      ],
+      "recomendacoes": [
+         {
+            "titulo": "Recomenda??es ao Aluno",
+            "recomendacao": "Simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially(5;7) unchanged. It was popularised in the."
+         },
+         {
+            "titulo": "Recomenda??es a Familia",
+            "recomendacao": "Simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially(5;7) unchanged. It was popularised in the."
+         },
+         {
+            "titulo": "Recomenda??es ao Discente",
+            "recomendacao": "Simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially(5;7) unchanged. It was popularised in the."
+         }
+      ],
+      "listaComponenteSemNota": [
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         },
+         {
+            "grupoMatriz": "ENRIQUECIMENTO CURRICULAR",
+            "componente": "InformaticaEducativa",
+            "faltas": "11",
+            "frequencia": "58%"
+         }
+      ]
+   }
+}

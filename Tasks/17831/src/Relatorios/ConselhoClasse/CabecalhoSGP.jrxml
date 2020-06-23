@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CabecalhoSGP" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" uuid="6ecf5108-2b40-4f0f-b797-a7bae5724172">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SGPDataAdapter.xml"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<queryString language="json">
+		<![CDATA[RelatorioConselhoClasse.cabecalho]]>
+	</queryString>
+	<field name="titulo" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="titulo"/>
+		<fieldDescription><![CDATA[titulo]]></fieldDescription>
+	</field>
+	<field name="dre" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="dre"/>
+		<fieldDescription><![CDATA[dre]]></fieldDescription>
+	</field>
+	<field name="ue" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="ue"/>
+		<fieldDescription><![CDATA[ue]]></fieldDescription>
+	</field>
+	<field name="turma" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="turma"/>
+		<fieldDescription><![CDATA[turma]]></fieldDescription>
+	</field>
+	<field name="data" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="data"/>
+		<fieldDescription><![CDATA[data]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="96" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="1" width="149" height="60" uuid="26aaa0e1-be72-4c24-996f-e2c404d9bbd9"/>
+				<imageExpression><![CDATA["/Imagens/logo.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="305" y="1" width="250" height="20" uuid="bc531804-f219-4a3f-b584-5d3dc02bfddd">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SGP - SISTEMA DE GESTÃO PEDAGÓGICA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="1" y="73" width="138" height="23" uuid="ea64ec08-f998-4feb-878e-1fefc1997a27">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="7" y="73" width="28" height="23" uuid="f9f53dd1-6bc7-4e37-a3bb-5efdd54817fd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DRE:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="139" y="73" width="139" height="23" uuid="e84507ec-8051-4675-91bb-141fc60971a5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="141" y="73" width="18" height="23" uuid="ee39f3b5-6a97-45ec-b709-147913bbeefb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[UE:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="416" y="73" width="138" height="23" uuid="2de9e361-1e19-4462-825c-1e70e82071b9">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="418" y="73" width="36" height="23" uuid="1464eb17-d082-4d2b-910b-f7836870eb84">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DATA:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="278" y="73" width="138" height="23" uuid="d450662c-1d59-4d7a-aaa9-26ada15188ea">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="280" y="73" width="40" height="23" uuid="41333ba9-2eec-43e0-9d7d-fc5c414bf656">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TURMA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="35" y="73" width="104" height="23" uuid="e6d56e2b-4598-4bf2-abcb-c1f0f0c9432d"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dre}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="160" y="73" width="118" height="23" uuid="79293a0c-8e14-470e-8a0b-83ebc41153e8"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{ue}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="73" width="94" height="23" uuid="cae6bab1-d1fb-453c-8867-0c266c259e30"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{turma}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="454" y="73" width="100" height="23" uuid="f1a68149-3c22-4293-8e3c-d8eb5462fee2"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{data}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="415" y="21" width="140" height="20" uuid="9c150220-4899-4281-94ba-a271a13dde1f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>
