@@ -3,4 +3,3 @@
 ## Seções
 
 [Tasks, Estudos e Evoluções](Tasks)
-
