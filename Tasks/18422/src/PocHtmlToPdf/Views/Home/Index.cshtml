@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Gerar PDF";
+}
+
+    <div class="text-center">
+        <h1 class="display-4">@ViewData["Title"]</h1>
+        <p>Esta POC gera PDF de um HTML.</p>
+
+        <div class="row">
+            <div class="col-6 offset-3">
+                @using (Html.BeginForm("GerarPdfTemplate", "Home", FormMethod.Post))
+                {
+                    <p></p>
+                    <button type="submit" class="btn btn-block btn-primary">Gerar Pdf (Template)</button>
+                }
+            </div>
+            <div class="col-6 offset-3">
+                @using (Html.BeginForm("GerarHtmlTemplate", "Home", FormMethod.Post, new { target = "_blank" }))
+                {
+                    <p></p>
+                    <button type="submit" class="btn btn-block btn-primary">Gerar Html (Template)</button>
+                }
+            </div>
+            <div class="col-6 offset-3">
+                @using (Html.BeginForm("GerarPdfDinamico", "Home", FormMethod.Post))
+                {
+                    <p></p>
+                    <button type="submit" class="btn btn-block btn-primary">Gerar Pdf (Dinâmico)</button>
+                }
+            </div>
+            <div class="col-6 offset-3">
+                @using (Html.BeginForm("GerarHtmlDinamico", "Home", FormMethod.Post, new { target = "_blank" }))
+                {
+                    <p></p>
+                    <button type="submit" class="btn btn-block btn-primary">Gerar Html (Dinâmico)</button>
+                }
+            </div>
+            <div class="col-6 offset-3">
+                @using (Html.BeginForm("GerarPdfRazorDinamico", "Home", FormMethod.Post, new { target = "_blank" }))
+                {
+                    <p></p>
+                    <button type="submit" class="btn btn-block btn-primary">Gerar Pdf (Razor Dinâmico)</button>
+                }
+            </div>
+            <div class="col-6 offset-3">
+                @using (Html.BeginForm("GerarHtmlRazorDinamico", "Home", FormMethod.Post, new { target = "_blank" }))
+                {
+                    <p></p>
+                    <button type="submit" class="btn btn-block btn-primary">Gerar Html (Razor Dinâmico)</button>
+                }
+            </div>
+        </div>
+    </div>
