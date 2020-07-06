@@ -32,7 +32,7 @@ namespace XLSXService.Controllers
             return File(stream.ToArray(), XLSX_MIME_NAME, "report.xlsx");
         }
 
-        [HttpPost("planilhao")]
+        [HttpPost("simple-table")]
         public async Task<IActionResult> Planilhao([FromBody] List<object> data)
         {
             MemoryStream stream = await _xlsxService.Planilhao(data);
