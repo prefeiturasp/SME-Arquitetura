@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 import ReactDOM from "react-dom";
-// import { Card } from "..\\..\\..\\..\\..\\..\\SME-ReactUI-Components\\dist";
 import { Card } from "@sme/secretui";
 
 class Form extends Component {
