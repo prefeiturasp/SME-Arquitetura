@@ -32,8 +32,8 @@ namespace XLSXService.Controllers
             return File(stream.ToArray(), XLSX_MIME_NAME, "report.xlsx");
         }
 
-        [HttpPost("simple-table")]
-        public async Task<IActionResult> Planilhao([FromBody] List<object> data)
+        [HttpPost("complex-table")]
+        public async Task<IActionResult> ToComplexTable([FromBody] List<object> data)
         {
             MemoryStream stream = await _xlsxService.Planilhao(data);
             return File(stream.ToArray(), XLSX_MIME_NAME, "report.xlsx");
