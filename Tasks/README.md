@@ -4,3 +4,4 @@
 
 [17917 - Organização dos ambientes](17917)
 
+[19313 - Projeto React de exemplo utilizando o SDS](19313)
