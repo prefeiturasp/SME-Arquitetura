@@ -4,4 +4,6 @@
 
 [17917 - Organização dos ambientes](17917)
 
+[18689 - PoC para exportação de XLSX a partir de uma lista de dados](18689)
+
 [19313 - Projeto React de exemplo utilizando o SDS](19313)
