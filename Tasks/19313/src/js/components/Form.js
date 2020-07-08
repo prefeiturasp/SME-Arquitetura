@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import ReactDOM from "react-dom";
-import { Card } from "/Users/brunoalevato/Documents/projects/prefeiturasp/SME-ReactUI-Components/dist/index";
+// import { Card } from "..\\..\\..\\..\\..\\..\\SME-ReactUI-Components\\dist";
+import { Card } from "@sme/secretui";
 
 class Form extends Component {
   constructor() {
@@ -25,8 +26,8 @@ class Form extends Component {
   render() {
     return (
       <div>
-        <Card rounded animate borderLeft>
-          <Card.Header bordered={false}>Título</Card.Header>
+        <Card>
+          <Card.Header>Título</Card.Header>
           <Card.Body>
             <div>Conteúdo</div>
             <div>Conteúdo</div>
