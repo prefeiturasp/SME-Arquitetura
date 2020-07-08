@@ -1,43 +1,62 @@
 import React, { Component } from "react";
 import ReactDOM from "react-dom";
-import { Card } from "@sme/secretui";
+import { 
+  Card,
+  TextField,
+  Icon,
+  Button,
+  Typography,
+  useTheme
+} from "../../../../../../SME-ReactUI-Components/dist/index";
+import { ThemeProvider } from "styled-components";
+import Temas from "../config/themes";
+
+const tema = useTheme(Temas.temaSGP);
 
 class Form extends Component {
   constructor() {
     super();
-
-    this.state = {
-      value: ""
-    };
-
-    this.handleChange = this.handleChange.bind(this);
-  }
-
-  handleChange(event) {
-    const { value } = event.target;
-    this.setState(() => {
-      return {
-        value
-      };
-    });
   }
 
   render() {
     return (
-      <div>
-        <Card>
-          <Card.Header>Título</Card.Header>
-          <Card.Body>
-            <div>Conteúdo</div>
-            <div>Conteúdo</div>
-            <div>Conteúdo</div>
-            <div>Conteúdo</div>
-          </Card.Body>
-          <Card.Footer>
-            <a href="#">Novo pedido</a>
-          </Card.Footer>
-        </Card>
-      </div>
+      <ThemeProvider theme={tema}>
+        <div>
+          <Card>
+            <Card.Header>Login</Card.Header>
+            <Card.Body>
+              <div>
+                <div style={{ margin: '0.5rem 0' }}>
+                  <TextField
+                    label="Usuário"
+                    placeholder="E-mail"
+                    prefix={<Icon type="solid" icon="fa-user" />}
+                  />
+                </div>
+                <div style={{ margin: '0.5rem 0' }}>
+                  <TextField
+                    label="Senha"
+                    placeholder=""
+                    prefix={<Icon type="solid" icon="fa-key" />}
+                  />
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'flex-end',
+                    alignItems: 'flex-end',
+                  }}
+                >
+                  <Button type="primary">Entrar</Button>
+                </div>
+              </div>
+            </Card.Body>
+            <Card.Footer>
+              <a href="#">Novo pedido</a>
+            </Card.Footer>
+          </Card>
+        </div>
+      </ThemeProvider>
     );
   }
 }
