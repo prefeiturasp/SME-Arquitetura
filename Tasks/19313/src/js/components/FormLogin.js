@@ -1,12 +1,9 @@
 import React, { Component } from "react";
-import ReactDOM from "react-dom";
 import { 
   Card,
   TextField,
-  Icon,
   Button,
-  Typography,
-  useTheme
+  useTheme,
 } from "../../../../../../SME-ReactUI-Components/dist/index";
 import { ThemeProvider } from "styled-components";
 import Temas from "../config/themes";
@@ -19,7 +16,7 @@ class Form extends Component {
 
     this.state = {
       usuario: props.usuario,
-      senha: props.senha
+      senha: props.senha,
     };
   }
 
@@ -59,7 +56,7 @@ class Form extends Component {
           margin: "20px auto"
         }}>
           <Card rounded animated>
-            <Card.Header>Login</Card.Header>
+            <Card.Header bordered={false}>Login</Card.Header>
             <Card.Body>
               <div>
                 <div style={{ margin: '0.5rem 0' }}>
@@ -97,6 +94,3 @@ class Form extends Component {
 }
 
 export default Form;
-
-const wrapper = document.getElementById("container");
-wrapper ? ReactDOM.render(<Form />, wrapper) : false;
