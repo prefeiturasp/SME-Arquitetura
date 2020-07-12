@@ -1,0 +1,28 @@
+version: '3'
+services:
+    watcher:
+        build: ./src/
+        ports: 
+            - "9100:9100"
+        networks: 
+            - default
+            
+    prometheus:
+        image: prom/prometheus:v2.19.2
+        volumes:
+            - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:Z
+        ports:
+            - "9090:9090"
+        networks: 
+            - default
+
+    grafana:
+        image: grafana/grafana:7.0.6
+        ports:
+            - "3000:3000"
+        networks: 
+            - default
+
+networks: 
+    default:
+        driver: bridge
