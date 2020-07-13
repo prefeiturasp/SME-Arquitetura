@@ -1,7 +1,7 @@
 version: '3'
 services:
     watcher:
-        build: ./src/
+        build: ./watcher/
         ports: 
             - "9100:9100"
         networks: 
