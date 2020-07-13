@@ -22,9 +22,15 @@ CMD [ "/watcher/scripts/run.sh", "npm", "start" ]
 
 Para coletar as métricas com o Prometheus, basta apenas adicionar o endereço do container como target no seu arquivo de configurações do Prometheus. O arquivo `docker-compose.yaml` possui um exemplo de stack com Watcher coletando informações, Prometheus armazenando e Grafana consumindo. Exemplo de target no Prometheus: 
 
-```yml
+```YAML
   - job_name: "nome_do_job_ou_app"
     scrape_interval: 5s
     static_configs:
       - targets: ['endereco_do_container:9100']
 ```
+
+### Estrutura e herança das imagens
+
+[![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVERcbiAgICBCW1wiYWxldmF0by93YXRjaGVyOmJldGFcIl1cbiAgICBCLS0-Q1tcImFsZXZhdG8vbm9kZWpzLXdhdGNoZXI6YmV0YVwiXTtcbiIsIm1lcm1haWQiOnsidGhlbWUiOiJkZWZhdWx0In0sInVwZGF0ZUVkaXRvciI6ZmFsc2V9)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggVERcbiAgICBCW1wiYWxldmF0by93YXRjaGVyOmJldGFcIl1cbiAgICBCLS0-Q1tcImFsZXZhdG8vbm9kZWpzLXdhdGNoZXI6YmV0YVwiXTtcbiIsIm1lcm1haWQiOnsidGhlbWUiOiJkZWZhdWx0In0sInVwZGF0ZUVkaXRvciI6ZmFsc2V9)
+
+
