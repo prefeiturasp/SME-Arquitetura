@@ -46,7 +46,6 @@ const _orderOptions = [
 class TableRepositories extends Component {
   constructor(props) {
     super(props);
-
     this.state = {
       searchRepositoryText: "",
       datasource: props.datasource ?? [],

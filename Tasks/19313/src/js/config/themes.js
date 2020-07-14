@@ -1,10 +1,10 @@
 export default {
   temaSGP: {
     name: 'Tema SGP',
-    primary: '#6933FF',
-    primaryDark: '#490CF5',
-    primaryLight: '#9670FF',
     Colors: {
+      Primary: '#6933FF',
+      PrimaryDark: '#490CF5',
+      PrimaryLight: '#9670FF',
       info: '#086397',
       info2: '#10A3FB',
       cancel: '#040404',
