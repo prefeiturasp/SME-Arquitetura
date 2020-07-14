@@ -34,7 +34,6 @@ class Form extends Component {
 
   handleEntrarOnClick() {
     let credenciais = `${this.state.usuario}:${this.state.senha}`;
-    console.log(credenciais);
     const requestOptions = {
       method: 'POST',
       headers: { 
