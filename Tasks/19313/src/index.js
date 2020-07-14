@@ -7,13 +7,12 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import TableRepositories from "./js/components/TableRepositories";
 import { ThemeProvider, useTheme } from '../../../../SME-ReactUI-Components/dist/index';
-import Temas from './js/config/themes';
 
-const tema = useTheme(Temas.temaSGP);
+const { themeSGP } = useTheme();
 
 const wrapper = document.getElementById("container");
 wrapper ? ReactDOM.render(
-    <ThemeProvider theme={tema}>
+    <ThemeProvider theme={themeSGP}>
         <TableRepositories />
     </ThemeProvider>
 , wrapper) : false;
