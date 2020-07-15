@@ -1,4 +1,4 @@
-FROM alpine:3.12.0
+FROM alpine:edge
 
 ENV NODE_EXPORTER_VERSION=1.0.1
 
