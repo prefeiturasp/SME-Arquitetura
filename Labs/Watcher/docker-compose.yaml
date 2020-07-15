@@ -1,12 +1,31 @@
 version: '3'
 services:
-    watcher:
-        build: ./watcher/
+    # Descomente esta linha para subir a stack monitorando o watcher
+    # watcher:
+    #     build: ./watcher/
+    #     ports: 
+    #         - "9100:9100"
+    #     networks: 
+    #         - default
+
+    # Descomente esta linha para subir a stack monitorando o nodejs
+    # nodejs:
+    #     build: ./nodejs/
+    #     ports: 
+    #         - "9100:9100"
+    #         - "8080:8080"
+    #     networks: 
+    #         - default
+            
+    # Descomente esta linha para subir a stack monitorando o redis
+    redis:
+        build: ./redis/
         ports: 
             - "9100:9100"
+            - "6379:6379"
         networks: 
             - default
-            
+
     prometheus:
         image: prom/prometheus:v2.19.2
         volumes:
