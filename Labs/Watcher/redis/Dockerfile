@@ -2,7 +2,7 @@ FROM alpine:edge as build
 
 RUN apk update \ 
     && apk add go git curl --no-cache \ 
-    && git clone https://github.com/oliver006/redis_exporter.git \ 
+    && git clone https://github.com/brunoalevatoamcom/redis_exporter.git \ 
     && cd redis_exporter \ 
     && go build . \ 
     && cp ./redis_exporter /usr/local/bin
