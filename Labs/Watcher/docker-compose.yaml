@@ -18,13 +18,24 @@ services:
     #         - default
             
     # Descomente esta linha para subir a stack monitorando o redis
-    redis:
-        build: ./redis/
-        ports: 
-            - "9100:9100"
-            - "6379:6379"
-            - "9121:9121"
-        networks: 
+    # redis:
+    #     build: ./redis/
+    #     ports: 
+    #         - "9100:9100"
+    #         - "6379:6379"
+    #         - "9121:9121"
+    #     networks: 
+    #         - default
+
+    postgres:
+        image: wrouesnel/postgres_exporter
+        environment: 
+            - DATA_SOURCE_URI=10.50.1.33:30808/sgp_db-dev?sslmode=disable
+            - DATA_SOURCE_USER=postgres
+            - DATA_SOURCE_PASS=postgres
+        ports:
+            - "9187:9187"
+        networks:
             - default
 
     prometheus:
