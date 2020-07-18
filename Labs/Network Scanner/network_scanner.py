@@ -14,7 +14,7 @@ import dash_html_components as html
 
 from pyvis.network import Network
 
-HOST_LINE_REGEX = re.compile(r'^(?:Nmap\ scan\ report\ for\ )+(?:([a-z\.\-\_]+\ \(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\))|(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}))')
+HOST_LINE_REGEX = re.compile(r'^(?:Nmap\ scan\ report\ for\ )+(?:([a-zA-Z0-9\.\-\_]+\ \(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\))|(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}))')
 PORT_LINE_REGEX = re.compile(r'^[0-9]+\/(tcp)')
 
 
