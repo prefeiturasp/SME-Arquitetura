@@ -1,0 +1,105 @@
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis.css" type="text/css" />
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis-network.min.js"> </script>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+
+<style type="text/css">
+
+        #mynetwork {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border: 1px solid lightgray;
+            position: relative;
+            float: left;
+        }
+
+        
+
+        
+
+        
+</style>
+
+</head>
+
+<body>
+<div id = "mynetwork"></div>
+
+
+<script type="text/javascript">
+
+    // initialize global variables.
+    var edges;
+    var nodes;
+    var network; 
+    var container;
+    var options, data;
+
+    
+    // This method is responsible for drawing the graph, returns the drawn network
+    function drawGraph() {
+        var container = document.getElementById('mynetwork');
+        
+        
+
+        // parsing and collecting nodes and edges from the python
+        nodes = new vis.DataSet([{"id": "10", "label": "10", "shape": "dot"}, {"id": "50", "label": "50", "shape": "dot"}, {"id": "1", "label": "1", "shape": "dot"}, {"id": "10.50.1.25", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.25", "shape": "image"}, {"id": "49", "label": "49", "shape": "dot"}, {"id": "16", "label": "16", "shape": "dot"}, {"id": "10.49.16.143", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.143", "shape": "image"}, {"id": "10.49.16.65", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.65", "shape": "image"}, {"id": "10.50.1.53", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.53", "shape": "image"}, {"id": "10.50.1.52", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.52", "shape": "image"}, {"id": "10.49.16.26", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.26", "shape": "image"}, {"id": "10.49.16.250", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.250", "shape": "image"}, {"id": "10.50.1.11", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.11", "shape": "image"}, {"id": "10.49.16.96", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.96", "shape": "image"}, {"id": "10.50.1.33", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.33", "shape": "image"}, {"id": "10.50.1.32", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.32", "shape": "image"}, {"id": "10.50.1.44", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.44", "shape": "image"}, {"id": "10.50.1.45", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.45", "shape": "image"}, {"id": "10.49.16.117", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.117", "shape": "image"}, {"id": "10.50.1.38", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.38", "shape": "image"}, {"id": "10.50.1.190", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.190", "shape": "image"}, {"id": "10.50.1.43", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.43", "shape": "image"}, {"id": "10.50.1.23", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.23", "shape": "image"}, {"id": "10.50.1.22", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.22", "shape": "image"}, {"id": "10.49.16.144", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.144", "shape": "image"}, {"id": "10.49.16.87", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.87", "shape": "image"}, {"id": "10.49.16.9", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.9", "shape": "image"}, {"id": "10.50.1.54", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.54", "shape": "image"}, {"id": "10.49.16.20", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.20", "shape": "image"}, {"id": "10.49.16.114", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.114", "shape": "image"}, {"id": "10.49.16.115", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.115", "shape": "image"}, {"id": "10.49.16.244", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.244", "shape": "image"}, {"id": "10.50.1.107", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.107", "shape": "image"}, {"id": "10.49.16.95", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.95", "shape": "image"}, {"id": "19", "label": "19", "shape": "dot"}, {"id": "10.49.19.142", "image": "icons/svg/013-server-9.svg", "label": "10.49.19.142", "shape": "image"}, {"id": "10.49.16.70", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.70", "shape": "image"}, {"id": "10.49.16.89", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.89", "shape": "image"}, {"id": "10.50.1.13", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.13", "shape": "image"}, {"id": "10.50.1.12", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.12", "shape": "image"}, {"id": "10.50.1.27", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.27", "shape": "image"}, {"id": "10.49.16.83", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.83", "shape": "image"}, {"id": "10.49.16.82", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.82", "shape": "image"}, {"id": "10.50.1.183", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.183", "shape": "image"}, {"id": "10.50.1.111", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.111", "shape": "image"}, {"id": "10.50.1.110", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.110", "shape": "image"}, {"id": "10.49.16.67", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.67", "shape": "image"}, {"id": "10.50.1.167", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.167", "shape": "image"}, {"id": "10.50.1.51", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.51", "shape": "image"}, {"id": "10.49.16.23", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.23", "shape": "image"}, {"id": "10.50.1.14", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.14", "shape": "image"}, {"id": "10.50.1.15", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.15", "shape": "image"}, {"id": "10.50.1.20", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.20", "shape": "image"}, {"id": "10.50.1.184", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.184", "shape": "image"}, {"id": "10.49.16.60", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.60", "shape": "image"}, {"id": "10.50.1.56", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.56", "shape": "image"}, {"id": "10.50.1.143", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.143", "shape": "image"}, {"id": "10.49.16.99", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.99", "shape": "image"}, {"id": "10.49.16.243", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.243", "shape": "image"}, {"id": "10.50.1.135", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.135", "shape": "image"}, {"id": "10.49.16.118", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.118", "shape": "image"}, {"id": "10.50.1.40", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.40", "shape": "image"}, {"id": "10.50.1.41", "image": "icons/svg/013-server-9.svg", "label": "10.50.1.41", "shape": "image"}, {"id": "10.49.16.249", "image": "icons/svg/013-server-9.svg", "label": "10.49.16.249", "shape": "image"}]);
+        edges = new vis.DataSet([{"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.25"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.143"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.65"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.53"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.52"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.26"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.250"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.11"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.96"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.33"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.32"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.44"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.45"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.117"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.38"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.190"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.43"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.23"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.22"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.144"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.87"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.9"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.54"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.20"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.114"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.115"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.244"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.107"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.95"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "19"}, {"arrows": "to", "from": "19", "to": "10.49.19.142"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.70"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.89"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.13"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.12"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.27"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.83"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.82"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.183"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.111"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.110"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.67"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.167"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.51"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.23"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.14"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.15"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.20"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.184"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.60"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.56"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.143"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.99"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.243"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.135"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.118"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.40"}, {"arrows": "to", "from": "10", "to": "50"}, {"arrows": "to", "from": "50", "to": "1"}, {"arrows": "to", "from": "1", "to": "10.50.1.41"}, {"arrows": "to", "from": "10", "to": "49"}, {"arrows": "to", "from": "49", "to": "16"}, {"arrows": "to", "from": "16", "to": "10.49.16.249"}]);
+
+        // adding nodes and edges to the graph
+        data = {nodes: nodes, edges: edges};
+
+        var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": false,
+            "type": "continuous"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+        
+        
+
+        
+
+        network = new vis.Network(container, data, options);
+
+        
+
+
+        
+
+        return network;
+
+    }
+
+    drawGraph();
+
+</script>
+</body>
+</html>
