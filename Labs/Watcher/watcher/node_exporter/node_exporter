@@ -1,0 +1,10 @@
+#!/sbin/openrc-run
+
+name="node_exporter"
+command="/usr/local/bin/node_exporter"
+# command_args=""
+command_background="yes"
+
+depend() {
+    need net
+}
