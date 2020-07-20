@@ -7,12 +7,14 @@ import numpy as np
 import networkx as nx
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+from pyvis.network import Network
 
 import dash
 import dash_core_components as dcc
 import dash_html_components as html
 
-from pyvis.network import Network
+from ruruki.graphs import Graph
+
 
 HOST_LINE_REGEX = re.compile(r'^(?:Nmap\ scan\ report\ for\ )+(?:([a-zA-Z0-9\.\-\_]+\ \(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\))|(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}))')
 PORT_LINE_REGEX = re.compile(r'^[0-9]+\/(tcp)')
