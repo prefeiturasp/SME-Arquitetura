@@ -1,12 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 
-import './index.css';
-import 'antd/dist/antd.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import { ThemeProvider, useTheme } from '@sme/secretui/dist';
 
 import TableRepositories from "./js/components/TableRepositories";
-import { ThemeProvider, useTheme } from '@sme/secretui/dist';
 
 const { themeSGP } = useTheme();
 
