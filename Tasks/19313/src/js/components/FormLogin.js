@@ -4,7 +4,7 @@ import {
   TextField,
   Button,
   useTheme,
-} from "../../../../../../SME-ReactUI-Components/dist/index";
+} from "@sme/secretui/dist";
 import { ThemeProvider } from "styled-components";
 import Temas from "../config/themes";
 

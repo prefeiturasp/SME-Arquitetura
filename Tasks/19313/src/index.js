@@ -6,7 +6,7 @@ import 'antd/dist/antd.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import TableRepositories from "./js/components/TableRepositories";
-import { ThemeProvider, useTheme } from '../../../../SME-ReactUI-Components/dist/index';
+import { ThemeProvider, useTheme } from '@sme/secretui/dist';
 
 const { themeSGP } = useTheme();
 
