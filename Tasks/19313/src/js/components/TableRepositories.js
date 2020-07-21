@@ -6,12 +6,17 @@ import {
   Table,
   TextField,
   Button,
-  Icon,
   Tag,
   Select,
   Modal,
-  Spin
-} from "../../../../../../SME-ReactUI-Components/dist/index";
+  Spin,
+  Breadcrumb,
+  Icon,
+  Tooltip,
+  Typography
+} from "@sme/secretui/dist";
+
+const { Title, Paragraph } = Typography
 
 const _sortOptions = [
   {
@@ -55,6 +60,7 @@ class TableRepositories extends Component {
       fetchedItems: 0,
       openModal: false,
       loading: false,
+      modalData: {}
     };
   }
 
@@ -89,6 +95,15 @@ class TableRepositories extends Component {
     this.setState({ sortBy: value });
   }
 
+  handleOpenModal(id) {
+    const modalData = this.state.datasource.filter(item => item.id === id)[0];
+
+    this.setState({
+      openModal: true,
+      modalData
+    });
+  }
+
   // Components
 
 
@@ -104,8 +119,7 @@ class TableRepositories extends Component {
         title: 'Nome',
         dataIndex: 'full_name',
         key: 'full_name',
-        render: text => <a onClick={() => this.setState({ openModal: true })}>{text}</a>
-        // render: text => <a href={`https://github.com/${text}`}>{text}</a>
+        render: (text, record) => <a onClick={() => this.handleOpenModal(record.id)}>{text}</a>
       },
       {
         title: 'Linguagem',
@@ -114,21 +128,29 @@ class TableRepositories extends Component {
         render: text => <Tag size="small">{text}</Tag>
       },
       {
-        title: '',
+        title: <Tooltip title="Stars"><Icon type="solid" icon="fa-star" /></Tooltip>,
         dataIndex: 'stargazers_count',
         key: 'stargazers_count',
-        render: text => <Tag size="small">{text} estrelas</Tag>
+        render: text => <div><Icon type="solid" icon="fa-star" /> {text}</div>
       },
       {
-        title: '',
+        title: <Tooltip title="Forks"><Icon type="solid" icon="fa-code-branch" /></Tooltip>,
         dataIndex: 'forks_count',
         key: 'forks_count',
-        render: text => <Tag size="small">{text} forks</Tag>
+        render: text => <div><Icon type="solid" icon="fa-code-branch" /> {text}</div>
       },
     ];
 
     return (
       <div>
+        <Breadcrumb items={[
+          {
+            text: 'Repositórios',
+            href: null,
+            disabled: true,
+          }
+        ]} />
+        
         <Spin spinning={this.state.loading} showTip>
           <div style={{
             borderBottom: "1px solid #ddd",
@@ -188,18 +210,10 @@ class TableRepositories extends Component {
           <Modal
             visible={this.state.openModal}
             title="Detalhes do Repositório"
-            footer={[
-              // <Button type="primary" key="back" onClick={() => this.setState({ openModal: false })}>
-              //   Fechar
-              // </Button>,
-            ]}
             onCancel={() => this.setState({ openModal: false })}
           >
-            <p>Some contents...</p>
-            <p>Some contents...</p>
-            <p>Some contents...</p>
-            <p>Some contents...</p>
-            <p>Some contents...</p>
+            <Title level={1} weight="extrabold">{this.state.modalData.full_name}</Title>
+            <Paragraph>{this.state.modalData.description}</Paragraph>
           </Modal>
         </Spin>
       </div>
