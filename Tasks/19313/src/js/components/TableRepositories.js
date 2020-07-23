@@ -98,6 +98,8 @@ class TableRepositories extends Component {
   handleOpenModal(id) {
     const modalData = this.state.datasource.filter(item => item.id === id)[0];
 
+    console.log(modalData);
+
     this.setState({
       openModal: true,
       modalData
@@ -112,31 +114,26 @@ class TableRepositories extends Component {
     const _columns = [
       {
         title: 'Id',
-        dataIndex: 'id',
-        key: 'node_id'
+        dataIndex: 'id'
       },
       {
         title: 'Nome',
         dataIndex: 'full_name',
-        key: 'full_name',
         render: (text, record) => <a onClick={() => this.handleOpenModal(record.id)}>{text}</a>
       },
       {
         title: 'Linguagem',
         dataIndex: 'language',
-        key: 'language',
         render: text => <Tag size="small">{text}</Tag>
       },
       {
         title: <Tooltip title="Stars"><Icon type="solid" icon="fa-star" /></Tooltip>,
         dataIndex: 'stargazers_count',
-        key: 'stargazers_count',
         render: text => <div><Icon type="solid" icon="fa-star" /> {text}</div>
       },
       {
         title: <Tooltip title="Forks"><Icon type="solid" icon="fa-code-branch" /></Tooltip>,
         dataIndex: 'forks_count',
-        key: 'forks_count',
         render: text => <div><Icon type="solid" icon="fa-code-branch" /> {text}</div>
       },
     ];
@@ -211,9 +208,58 @@ class TableRepositories extends Component {
             visible={this.state.openModal}
             title="Detalhes do Repositório"
             onCancel={() => this.setState({ openModal: false })}
+            footer={null}
           >
-            <Title level={1} weight="extrabold">{this.state.modalData.full_name}</Title>
-            <Paragraph>{this.state.modalData.description}</Paragraph>
+            {!this.state.isEditing && (
+              <>
+                <div style={{ marginBottom: '20px' }}>
+                  <Title level={1} weight="extrabold">{this.state.modalData.full_name}</Title>
+                  <Paragraph>{this.state.modalData.description}</Paragraph>
+                </div>
+
+                <Button
+                  type="secondary"
+                  onClick={() => this.setState({ isEditing: true })}
+                >
+                  Editar
+                </Button>
+              </>
+            )}
+
+            {this.state.isEditing && (
+              <>
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ marginBottom: '20px' }}>
+                    <TextField
+                      label="Nome do repositório"
+                      value={this.state.modalData.full_name}
+                      onChange={(e) => this.setState({ modalData: { ...this.state.modalData, full_name: e.target.value } })}
+                    />
+                  </div>
+
+                  <TextField
+                    label="Descrição"
+                    value={this.state.modalData.description}
+                    onChange={(e) => this.setState({ modalData: { ...this.state.modalData, description: e.target.value } })}
+                  />
+                </div>
+
+                <Button
+                  type="secondary"
+                  onClick={() => this.setState({ isEditing: false })}
+                >
+                  Salvar
+                </Button>
+
+                <Button
+                  type="link"
+                  outline
+                  onClick={() => this.setState({ isEditing: false })}
+                >
+                  Cancelar
+                </Button>
+              </>
+            )}
           </Modal>
         </Spin>
       </div>
