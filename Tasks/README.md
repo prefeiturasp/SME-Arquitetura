@@ -7,3 +7,5 @@
 [18689 - PoC para exportação de XLSX a partir de uma lista de dados](18689)
 
 [19313 - Projeto React de exemplo utilizando o SDS](19313)
+
+[21245 - Utilização da estrutura de dados Hash no Redis](21245)
