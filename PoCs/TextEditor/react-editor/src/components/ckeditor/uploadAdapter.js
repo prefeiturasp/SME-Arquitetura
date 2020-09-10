@@ -13,17 +13,19 @@ export class UploadAdapter {
             method: "POST",
             mode: "cors",
             cache: "default",
-            body: data
+            body: data,
           };
 
-          fetch("http://localhost:5000/api/v1/uploads", request)
+          fetch("http://localhost:5000/api/v1/uploads/ckeditor", request)
             .then((r) => {
-              resolve({
-                default: r.data.url,
-              });
+              r.json().then((j) =>
+                resolve({
+                  default: j.url,
+                })
+              );
             })
             .catch((e) => {
-              debugger;
+              console.log("Erro ao enviar arquivo.");
             });
         })
     );
