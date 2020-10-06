@@ -26,7 +26,11 @@ Como professor da educação infantil quero incluir fotos e vídeos nos meus pla
 ## Decisão
 
 Foi escolhida a library Jodit pois se mostrou bem documentada, de fácil utilização, e foi a única que suportou o envio e reprodução de videos sem problemas:
+
+
 ![Jodit Editor](editor.png)
+
+
 ## Prós e Contras
 
 ### CKEditor
