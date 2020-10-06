@@ -12,10 +12,10 @@ Como professor da educação infantil quero incluir fotos e vídeos nos meus pla
 
 ## Requisitos
 
-*Os vídeos e gifs poderão ser reproduzidos diretamente na tela de consulta (de qualquer tela que utilize o componente) do sistema para qualquer usuário.
-*Os vídeos e imagens poderão ser baixados pelos usuários.
-*O tamanho limite dos arquivos para upload é de 100MB.
-*O armazenamento será no mesmo storage que já temos os demais arquivos do SGP (Rabbit, relatórios, etc.).
+ - Os vídeos e gifs poderão ser reproduzidos diretamente na tela de consulta (de qualquer tela que utilize o componente) do sistema para qualquer usuário.
+ - Os vídeos e imagens poderão ser baixados pelos usuários.
+ - O tamanho limite dos arquivos para upload é de 100MB.
+ - O armazenamento será no mesmo storage que já temos os demais arquivos do SGP (Rabbit, relatórios, etc.).
 
 ## Opções Consideradas
 
