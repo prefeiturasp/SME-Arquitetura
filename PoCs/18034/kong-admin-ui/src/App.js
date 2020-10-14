@@ -1,7 +1,6 @@
 import React from 'react';
 import './App.css';
 import { 
-    Drawer,
     List,
     ListItem,
     ListItemIcon,
@@ -20,19 +19,25 @@ import DashboardIcon from '@material-ui/icons/Dashboard';
 import SettingsIcon from '@material-ui/icons/Settings';
 import SettingsInputComponentIcon from '@material-ui/icons/SettingsInputComponent';
 import AccountTreeIcon from '@material-ui/icons/AccountTree';
+import MapIcon from '@material-ui/icons/Map';
 
 import DashboardView from './views/dashboard/DashboardView';
 import AppHeader from './components/app-header/AppHeader';
 import ServicesView from './views/services/ServicesView';
 import NewServiceView from './views/services/NewServiceView';
+import GraphView from './views/graph/GraphView';
 
 export default class App extends React.Component {
+    componentDidMount() {
+        
+    }
+
     render() {
         return (
             <div className="App">
                 <Router>
                     <div style={{ display: "flex", flexDirection: "column", height: "100%"}}>
-                        <AppHeader></AppHeader>
+                        <AppHeader />
                         <div style={{ display: "flex", flexDirection: "row", flexGrow: "1", justifyContent: "stretch"}}>
                             <Paper style={{borderRight: "1px solid #ddd", minWidth: "250px"}}>
                                 <List>
@@ -49,6 +54,11 @@ export default class App extends React.Component {
                                     <ListItem button component={Link} to='/plugins' key={"key_plugins"}>
                                         <ListItemIcon><SettingsInputComponentIcon /></ListItemIcon>
                                         <ListItemText primary={"Plugins"}/>
+                                    </ListItem>
+
+                                    <ListItem button component={Link} to='/graph' key={"key_graph"}>
+                                        <ListItemIcon><MapIcon /></ListItemIcon>
+                                        <ListItemText primary={"Graph"}/>
                                     </ListItem>
 
                                     <ListItem button component={Link} to='/settings' key={"key_settings"}>
@@ -68,6 +78,10 @@ export default class App extends React.Component {
 
                                 <Route path="/plugins">
                                     Plugins
+                                </Route>
+
+                                <Route path="/graph">
+                                    <GraphView></GraphView>
                                 </Route>
 
                                 <Route path="/settings">

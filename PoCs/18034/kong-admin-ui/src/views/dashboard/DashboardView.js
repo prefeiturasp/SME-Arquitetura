@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    Button, Divider, Grid, Paper, Typography
+    Divider, Grid, Paper, Typography, Backdrop, CircularProgress
 } from '@material-ui/core';
 import StatusService from '../../services/StatusService';
 
@@ -47,19 +47,20 @@ const renderServerCard = (serverCardInfo, serverSection) => <Grid item xs={3}>
 </Grid>;
 
 export default class DashboardView extends React.Component {
-    statusService = null;
     state = {
-        status: null
+        status: null,
+        isLoading: false,
     };
 
-    constructor() {
-        super();
-    }
-
     componentDidMount() {
+        this.setState({
+            isLoading: true
+        });
+
         StatusService.get().then((result) => {
             this.setState({
-                status: result.data
+                status: result.data,
+                isLoading: false
             });
         });
     }
@@ -100,6 +101,8 @@ export default class DashboardView extends React.Component {
                 <this.renderDatabaseSection></this.renderDatabaseSection>
                 <this.renderMemorySection></this.renderMemorySection>
             </div>
-        ) : <br/>;
+        ) : <Backdrop open={this.state.isLoading} style={{zIndex: 9999}}>
+                <CircularProgress color="inherit" />
+            </Backdrop>;
     }
 }

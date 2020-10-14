@@ -107,7 +107,7 @@ services:
       - kong-net
     volumes:
       - kong_data:/var/lib/postgresql/data
-
+      
 secrets:
   kong_postgres_password:
     file: ./POSTGRES_PASSWORD
