@@ -9,3 +9,5 @@
 [19313 - Projeto React de exemplo utilizando o SDS](19313)
 
 [21245 - Utilização da estrutura de dados Hash no Redis](21245)
+
+[32378 - Integração Google ClassRoom](32378)
