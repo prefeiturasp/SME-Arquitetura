@@ -1,0 +1,52 @@
+@startuml SgpNv1
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+
+title SGP - Sistema de Gestão Pedagógica
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_WITH_LEGEND()
+
+Person(user, "Corpo pedagógico", "Colaboradores da rede")
+Container(api_sgp, "SGP", "Sistema de Gestão Pedagógica")
+Person_Ext(sondagem, "Sondagem", "Medição do 'nível' de aprendizagem dos estudantes.")
+Person_Ext(googleclassroom, "Google Sala de Aula", "Integração com o Google Class Room")
+Person_Ext(agendador, "Agendador", "Serviços agendados para execução em segundo plano")
+Person_Ext(serap, "SERAp", "Sistema Educacional de Registro e Aprendizagem")
+Person_Ext(api_ae, "Aplicativo do Aluno",  "App de Acompanhamento Escolar")
+System_Ext(api_eol, "EOL", "Serviço para obter dados do Escola Online")
+System_Ext(worker_sr, "Servidor Relatórios", "Geração de relatórios")
+System_Ext(curriculoCidade, "Currículo da Cidade", "Serviço para obter dados sobre objetivos de aprendizagem")
+System_Ext(github, "Github",  "Serviço para obter dados da versão do produto")
+System_Ext(smtp, "SMTP",  "Serviço de envio de e-mails")
+
+
+
+Lay_U(api_sgp, user)
+Lay_R(sondagem, api_sgp)
+Lay_R(googleclassroom, user)
+Lay_R(agendador, user)
+Lay_R(serap, user)
+
+Rel(user, api_sgp, "Cadastro / manutenção / consulta de aulas, frequências, notas...")
+Rel_L(smtp,user , "E-mail com link para recuperar senha")
+Rel(api_sgp, api_eol, "Autenticação. Sincronização Dres,Ues,Turmas. Consultas de Alunos, perfis..",)
+Rel(api_sgp, worker_sr, "Adiciona itens no sistema de fila para processamento")
+Rel(worker_sr, api_sgp, "Envio de notificações")
+Rel(api_sgp, curriculoCidade, "Consulta de componentes curriculares")
+Rel(api_sgp, api_ae, "Envio de notificações")
+Rel(api_ae, api_sgp, "Consulta de turmas. Solicitação de boletim. Sync de notas")
+Rel(api_sgp, github, "Obter versão do produto")
+Rel_R(api_sgp, smtp, "Recuperar a senha")
+Rel_D(sondagem, api_sgp, "Consulta Dres,Ues,Turmas,Componentes e Perfis")
+Rel_D(googleclassroom, api_sgp, "Consulta informações de componentes curriculares; Inclui informações de avaliações/mural de avisos")
+Rel_D(agendador, api_sgp, "Adiciona itens no sistema de fila para processamento")
+Rel_D(serap, api_sgp, "Sincronização de Dres, Ues, Turmas, frequências, ciclo e tipo escola")
+Rel_D(api_sgp, sondagem, "Redirecionamento autenticado")
+
+
+
+@enduml

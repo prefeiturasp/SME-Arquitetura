@@ -1,0 +1,83 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!includeurl ICONURL/common.puml
+
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+!includeurl ICONURL/devicons2/postgresql.puml
+!includeurl ICONURL/devicons2/redis.puml
+
+
+!include <cloudinsight/rabbitmq.puml>
+!include <elastic/apm/apm-sprite.puml>
+!include <elastic/logstash/logstash.puml>
+!include <elastic/elasticsearch/elasticsearch.puml>
+!include <elastic/kibana/kibana.puml>
+!include <azure/AzureCommon.puml>
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 2 - Monitoramento
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+Boundary(azure, "Azure", "Cloud") {
+System_Ext(appInsights, "Application Insights",  "Serviço de coleta e análise de telemetria", $sprite="azure")
+}
+
+System_Boundary(c2, "SME") {
+    'Person(user, "Corpo pedagógico", "Colaboradores da rede SME", $sprite="users")
+    Person(userInfra, "Time SGP", "Colaboradores da AMcom", $sprite="users")
+
+    System_Boundary(c1, "SGP") {
+
+
+        'Container(spa, "Front", "react", "Interface principal ", $sprite="react_original")
+        Container(api_sgp, "API SGP", "net core 2.2", "Backend para Frontend", $sprite="dotnetcore")
+        
+        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")        
+        Container(apm, "Performance Monitoring", "APM", "Aplicação de monitoramento de performance",  $sprite="apm,scale=0.5")
+        
+        Container(worker_sgp, "Worker SGP", "net core 2.2", "Serviço para execuções em segundo plano", $sprite="dotnetcore")
+        Container(logstash, "Transformação de Dados", "Logstash", "Ingestão e transformação para o Elastic", $sprite="logstash,scale=0.5")
+        Container(elasticSearch, "Armazenamento de informações", "Elasticsearch", "Ingestão, armazenamento, indexão e consulta de dados", $sprite="elasticsearch,scale=0.5")
+        Container(kibana, "Dashboards", "Kibana",  "Visualização das métricas e logs", $sprite="kibana,scale=0.5")
+        
+        
+        
+        'Rel(user, spa, "Cadastro / manutenção / consulta de aulas, frequências, notas...")        
+        'Rel(spa, api_sgp, "Persistência/Busca de todas informações dinâmicas")
+        Rel(api_sgp, rabbitmq, "Envia logs para a fila")
+        Rel(worker_sgp, rabbitmq, "Envia logs para a fila")        
+        
+        Rel(api_sgp, apm, "Telemetria")
+        Rel(worker_sgp, apm, "Telemetria")
+
+        Rel(logstash, rabbitmq, "Consumo de fila de Logs")
+        Rel(logstash, elasticSearch, "Envio de informações transformadas")
+        Rel(apm, elasticSearch, "Envio de informações coletadas")
+        Rel(kibana, elasticSearch, "Obter dados para visualização")
+        Rel(userInfra, kibana, "Análise de métricas e logs")
+
+
+        Lay_D(userInfra, api_sgp)
+        Lay_R(rabbitmq, elasticSearch)
+        Lay_D(kibana, elasticSearch)
+        'Lay_D(userInfra, elasticSearch)
+
+        Rel(api_sgp, appInsights, "Telemetria")        
+        Rel(userInfra, appInsights, "Análise de métricas e logs")
+
+
+    }    
+
+}
+
+
+@enduml

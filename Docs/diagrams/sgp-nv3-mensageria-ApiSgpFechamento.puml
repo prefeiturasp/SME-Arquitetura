@@ -1,0 +1,50 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <cloudinsight/rabbitmq.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Api x Mensageria x Fechamento
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {    
+
+        
+        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
+        
+        
+         System_Boundary(sgp, "API SGP") {
+
+            Component(comandosFechamentoFinal, "IComandosFechamentoFinal", "Interface", "Regras de negócio")
+            Component(iniciaConsolidacaoTurmaGeralUseCase, "IIniciaConsolidacaoTurmaGeralUseCase", "Interface", "Regras de negócio")
+            Component(comandosFechamentoReabertura, "IComandosFechamentoReabertura", "Interface", "Regras de negócio")
+            Component(comandosFechamentoTurmaDisciplina, "IComandosFechamentoTurmaDisciplina", "Interface", "Regras de negócio")
+            Component(servicoWorkflowAprovacao, "IServicoWorkflowAprovacao", "Interface", "Regras de negócio")
+            Component(servicoFechamentoTurmaDisciplina, "IServicoFechamentoTurmaDisciplina", "Interface", "Regras de negócio")
+            Component(servicoFechamentoReabertura, "IServicoFechamentoReabertura", "Interface", "Regras de negócio")
+            Component(servicoFechamentoFinal, "IServicoFechamentoFinal", "Interface", "Regras de negócio")
+            
+            
+            
+        }
+
+        Rel(comandosFechamentoFinal, rabbitmq, "Inclui na fila (consolidação turma - final)")
+        Rel(iniciaConsolidacaoTurmaGeralUseCase, rabbitmq, "Inclui na fila (consolidação turma)")
+        Rel(comandosFechamentoReabertura, rabbitmq, "Inclui na fila (3 filas)")
+        Rel(comandosFechamentoTurmaDisciplina, rabbitmq, "Inclui na fila (geração de pendências do fechamento)")
+        Rel(servicoWorkflowAprovacao, rabbitmq, "Inclui na fila (consolidação turma e Notificacao Fechamento Reabertura UE)")
+        Rel(servicoFechamentoTurmaDisciplina, rabbitmq, "Inclui na fila (Notificacao Alteracao Limite Dias)")
+        Rel(servicoFechamentoReabertura, rabbitmq, "Inclui na fila (Notificacao Fechamento Reabertura)")
+        Rel(servicoFechamentoFinal, rabbitmq, "Inclui na fila (Exclusao Pendencias Ausencia Fechamento)")
+}
+
+
+@enduml

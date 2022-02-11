@@ -1,0 +1,49 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include <cloudinsight/rabbitmq.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 2 - Mensageria
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {
+    Person(user, "Corpo pedagógico", "Colaboradores da rede SME", $sprite="users")
+
+    System_Boundary(c1, "SGP") {
+
+
+        Container(spa, "Front", "react", "Interface principal ", $sprite="react_original")
+        Container(api_sgp, "API SGP", "net core 2.2", "Backend para Frontend", $sprite="dotnetcore")        
+        Container(worker_sgp, "Worker SGP", "net core 2.2", "Serviço para execuções em segundo plano", $sprite="dotnetcore")
+        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
+        
+        Lay_D(user, spa)        
+        Lay_L(api_sgp, worker_sgp)       
+
+        Rel(user, spa, "Cadastro / manutenção / consulta de aulas, frequências, notas...")        
+        Rel(spa, api_sgp, "Persistência/Busca de todas informações dinâmicas")
+        Rel(api_sgp, rabbitmq, "Inclusão de itens na fila como cálculo de frequência..")
+        Rel(worker_sgp, rabbitmq, "Consumo e escrita")
+
+    }    
+
+    System_Ext(agendador, "Agendador", "Serviços agendados para execução em segundo plano")
+    System_Ext(googleclassroom, "Google Sala de Aula", "Integração com o Google Class Room")   
+    
+    System_Ext(worker_sr, "Servidor Relatórios", "Geração de relatórios")
+
+    Rel(worker_sr, rabbitmq, "Consumo e escrita")
+    Rel(googleclassroom, rabbitmq, "Inclui informações de avaliações/mural de avisos")
+    Rel(agendador, rabbitmq, "Adiciona itens para processamento")    
+}
+
+
+@enduml

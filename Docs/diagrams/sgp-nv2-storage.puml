@@ -1,0 +1,47 @@
+@startuml
+
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include <office/Servers/file_server>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+!includeurl ICONURL/devicons2/nginx_original.puml
+
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 2 - Storage
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {
+    Person(user, "Corpo pedagógico", "Colaboradores da rede SME", $sprite="users")
+
+    System_Boundary(c1, "SGP") {
+
+
+        Container(spa, "Front", "react", "Interface principal ", $sprite="react_original")
+        Container(api_sgp, "API SGP", "net core 2.2", "Backend para Frontend", $sprite="dotnetcore")
+        Container(storageFiles, "Storage", "NFS", $sprite="file_server")        
+        Container(nginxFiles, "Proxy Reverso", "Nginx", "Proxy de arquivos estáticos", $sprite="nginx_original")        
+        
+        Lay_D(user, spa)
+
+        Rel(user, spa, "Cadastro / manutenção / consulta de aulas, frequências, notas...")        
+        Rel(spa, api_sgp, "Persistência/Busca de todas informações dinâmicas")        
+        Rel(api_sgp, storageFiles, "Persistência de imagens e Arquivos de editores de texto")
+        Rel(nginxFiles, storageFiles, "Roteamento dos arquivos")
+        Rel(spa, nginxFiles, "Consulta de imagens e Arquivos de editores de texto")
+    }    
+    
+    System_Ext(worker_sr, "Servidor Relatórios", "Geração de relatórios")    
+
+    Rel(worker_sr, storageFiles, "Armazenamento de PDF/Xls")
+    Rel(worker_sr, nginxFiles, "Consulta de imagens")
+}
+
+
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!includeurl ICONURL/common.puml
+
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+!includeurl ICONURL/devicons2/postgresql.puml
+!includeurl ICONURL/devicons2/redis.puml
+
+
+!include <cloudinsight/rabbitmq.puml>
+!include <elastic/apm/apm-sprite.puml>
+!include <office/Servers/file_server>
+
+title SGP - Sistema de Gestão Pedagógico
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {
+    Person(user, "Corpo pedagógico", "Colaboradores da rede SME", $sprite="users")
+
+    System_Boundary(c1, "SGP") {
+
+
+        Container(spa, "Front", "react", "Interface principal ", $sprite="react_original")
+        Container(api_sgp, "API SGP", "net core 2.2", "Backend para Frontend", $sprite="dotnetcore")
+
+        ContainerDb(db_w, "Database", "Postgres", "Escrita de dados de aulas, frequência, tipos de calendários..", $sprite="postgresql")
+        ContainerDb(db_r, "Database", "Postgres", "Leitura de dados de aulas, frequência, tipos de calendários..", $sprite="postgresql")
+        ContainerDb(redis, "Database Cache", "Redis", "Cache", $sprite="redis")
+        Container(worker_sgp, "Worker SGP", "net core 2.2", "Serviço para execuções em segundo plano", $sprite="dotnetcore")
+        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
+        Container(storageFiles, "Storage", "NFS", $sprite="file_server")
+        Container(apm, "APM", "Observabilidade", $sprite="apm,scale=0.5")
+        
+        Lay_D(user, spa)
+        
+        
+        Lay_L(api_sgp, worker_sgp)
+        Lay_R(db_r, db_w)
+        Lay_L(db_r, rabbitmq)
+        Lay_R(db_w, storageFiles)
+        Lay_R(storageFiles, redis)
+
+        Rel(user, spa, "Cadastro / manutenção / consulta de aulas, frequências, notas...")        
+        Rel(spa, api_sgp, "Persistência/Busca de todas informações dinâmicas")
+        Rel(api_sgp, rabbitmq, "Inclusão de itens na fila como cálculo de frequência..")
+        Rel(worker_sgp, rabbitmq, "Consumo e inclusão de itens")
+        
+        Rel(api_sgp, db_w, "Escrita")
+        Rel(api_sgp, db_r, "Leitura")
+        Rel(worker_sgp, db_w, "Escrita")
+        Rel(worker_sgp, db_r, "Leitura")
+        Rel_R(db_w, db_r, "Réplica via WAL files")
+        Rel(api_sgp, redis, "Escrita/Leitura")
+        Rel(api_sgp, storageFiles, "Imagens e Arquivos de editores de texto")
+        Rel(api_sgp, apm, "Telemetria")
+        Rel(worker_sgp, apm, "Telemetria")
+
+
+    }    
+
+    Person_Ext(sondagem, "Sondagem", "Medição do 'nível' de aprendizagem dos estudantes.")
+    Person_Ext(googleclassroom, "Google Sala de Aula", "Integração com o Google Class Room")
+    Person_Ext(agendador, "Agendador", "Serviços agendados para execução em segundo plano")
+    Person_Ext(serap, "SERAp", "Sistema Educacional de Registro e Aprendizagem")
+    Person_Ext(api_ae, "Aplicativo do Aluno",  "App de Acompanhamento Escolar")
+    System_Ext(api_eol, "EOL", "Serviço para obter dados do Escola Online")
+    System_Ext(worker_sr, "Servidor Relatórios", "Geração de relatórios")
+    System_Ext(curriculoCidade, "Currículo da Cidade", "Serviço para obter dados sobre objetivos de aprendizagem")
+    System_Ext(github, "Github",  "Serviço para obter dados da versão do produto")
+    System_Ext(smtp, "SMTP",  "Serviço de envio de e-mails")    
+    
+    Lay_D(user, smtp)
+
+    Rel(worker_sr, db_r, "Consulta de notas, frequência, turmas, aulas...")
+    Rel(smtp,user , "E-mail com link para recuperar senha")
+    Rel(api_sgp, api_eol, "Autenticação. Sincronização Dres,Ues,Turmas. Consultas de Alunos, perfis..")
+    Rel(api_sgp, worker_sr, "Download de relatórios")
+    Rel(worker_sr, rabbitmq, "Consumo de Filas")
+    Rel(api_sgp, curriculoCidade, "Consulta de componentes curriculares")
+    Rel(api_sgp, api_ae, "Envio de notificações")
+    Rel(api_ae, api_sgp, "Consulta de turmas, notas e frequência. Solicitação de boletim")
+    Rel(api_ae, db_r, "Sync de notas, frequência, eventos e comunicados")
+    Rel(api_sgp, github, "Obter versão do produto")
+    Rel(api_sgp, smtp, "Recuperar a senha")
+    Rel(sondagem, api_sgp, "Consulta Dres,Ues,Turmas,Componentes e Perfis")
+    Rel(googleclassroom, api_sgp, "Consulta informações de componentes curriculares")
+    Rel(googleclassroom, rabbitmq, "Inclui informações de avaliações/mural de avisos")
+    Rel(agendador, rabbitmq, "Adiciona itens no sistema de fila para processamento")
+    Rel(serap, db_w, "Sincronização de Dres, Ues, Turmas, frequências, ciclo e tipo escola")
+    Rel(api_sgp, sondagem, "Redirecionamento autenticado")
+    Rel(worker_sr, storageFiles, "Armazenamento de PDF's")
+
+}
+
+
+@enduml

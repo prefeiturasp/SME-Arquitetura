@@ -1,0 +1,65 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+!includeurl ICONURL/devicons2/postgresql.puml
+!includeurl ICONURL/devicons2/redis.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 2 - Base de dados
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {
+    Person(user, "Corpo pedagógico", "Colaboradores da rede SME", $sprite="users")
+
+    System_Boundary(c1, "SGP") {
+
+
+        Container(spa, "Front", "react", "Interface principal ", $sprite="react_original")
+        Container(api_sgp, "API SGP", "net core 2.2", "Backend para Frontend", $sprite="dotnetcore")
+
+        ContainerDb(db_w, "Database", "Postgres", "Escrita de dados de aulas, frequência, tipos de calendários..", $sprite="postgresql")
+        ContainerDb(db_r, "Database", "Postgres", "Leitura de dados de aulas, frequência, tipos de calendários..", $sprite="postgresql")
+        ContainerDb(redis, "Database Cache", "Redis", "Cache", $sprite="redis")
+        Container(worker_sgp, "Worker SGP", "net core 2.2", "Serviço para execuções em segundo plano", $sprite="dotnetcore")
+        
+        Lay_D(user, spa)
+        
+        Lay_R(db_r, db_w)        
+        Lay_L(db_r, redis)
+
+        Rel(user, spa, "Cadastro / manutenção / consulta de aulas, frequências, notas...")        
+        Rel(spa, api_sgp, "Persistência/Busca de todas informações dinâmicas")        
+        
+        Rel(api_sgp, db_w, "Escrita")
+        Rel(api_sgp, db_r, "Leitura")
+        Rel(worker_sgp, db_w, "Escrita")
+        Rel(worker_sgp, db_r, "Leitura")
+        Rel_L(db_w, db_r, "Réplica via WAL files")
+        Rel(api_sgp, redis, "Escrita/Leitura")
+
+    }    
+    
+    Person_Ext(serap, "SERAp", "Sistema Educacional de Registro e Aprendizagem")
+    Person_Ext(api_ae, "Aplicativo do Aluno",  "App de Acompanhamento Escolar")    
+    System_Ext(worker_sr, "Servidor Relatórios", "Geração de relatórios")
+    
+    
+    Rel(api_ae, db_w, "Sync de notas, frequência, eventos e comunicados")    
+    Rel(worker_sr, db_r, "Consulta de notas, frequência, turmas, aulas...")
+    
+    
+    Rel(serap, db_w, "Sincronização de Dres, Ues, Turmas, frequências, ciclo e tipo escola")
+    
+    
+
+}
+
+
+@enduml
