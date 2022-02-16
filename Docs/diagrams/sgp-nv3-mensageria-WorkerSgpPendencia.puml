@@ -13,7 +13,7 @@
 title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Pendências
 
 SHOW_PERSON_OUTLINE()
-LAYOUT_TOP_DOWN()
+
 
 System_Boundary(c2, "SME") {    
 
@@ -34,6 +34,14 @@ System_Boundary(c2, "SME") {
             Component(executaVerificacaoPendenciasGeraisEventosUseCase, "IExecutaVerificacaoPendenciasGeraisEventosUseCase", "Interface", "Regras de negócio")
             Component(executarExclusaoPendenciasAulaUseCase, "IExecutarExclusaoPendenciasAulaUseCase", "Interface", "Regras de negócio")
             Component(executarExclusaoPendenciaDiasLetivosInsuficientes, "IExecutarExclusaoPendenciaDiasLetivosInsuficientes", "Interface", "Regras de negócio")
+            Component(executarExclusaoPendenciaParametroEvento, "IExecutarExclusaoPendenciaParametroEvento", "Interface", "Regras de negócio")
+            Component(executarExclusaoPendenciasAusenciaAvaliacaoUseCase, "IExecutarExclusaoPendenciasAusenciaAvaliacaoUseCase", "Interface", "Regras de negócio")
+            Component(executaVerificacaoGeracaoPendenciaProfessorAvaliacaoUseCase, "IExecutaVerificacaoGeracaoPendenciaProfessorAvaliacaoUseCase", "Interface", "Regras de negócio")
+            Component(executaVerificacaoGeracaoPendenciaAusenciaFechamentoUseCase, "IExecutaVerificacaoGeracaoPendenciaAusenciaFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(executarExclusaoPendenciasAusenciaFechamentoUseCase, "IExecutarExclusaoPendenciasAusenciaFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(verificaPendenciasFechamentoUseCase, "IVerificaPendenciasFechamentoUseCase", "Interface", "Regras de negócio")
+            
+            
             
           
             
@@ -55,6 +63,15 @@ System_Boundary(c2, "SME") {
         Rel(executaVerificacaoPendenciasGeraisEventosUseCase, rabbitmq, "Consome fila(PendenciasGeraisEventos)")
         Rel(executarExclusaoPendenciasAulaUseCase, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasAula)")
         Rel(executarExclusaoPendenciaDiasLetivosInsuficientes, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasDiasLetivosInsuficientes)")
+        Rel(executarExclusaoPendenciaParametroEvento, rabbitmq, "Consome fila(ExecutaExclusaoPendenciaParametroEvento)")
+        Rel(executarExclusaoPendenciasAusenciaAvaliacaoUseCase, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasAusenciaAvaliacao)")
+        Rel(executaVerificacaoGeracaoPendenciaProfessorAvaliacaoUseCase, rabbitmq, "Consome fila(ExecutaVerificacaoPendenciasProfessor)")
+        Rel(executaVerificacaoGeracaoPendenciaAusenciaFechamentoUseCase, rabbitmq, "Consome fila(ExecutaVerificacaoPendenciasAusenciaFechamento)")
+        Rel(executarExclusaoPendenciasAusenciaFechamentoUseCase, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasAusenciaFechamento)")
+        Rel(verificaPendenciasFechamentoUseCase, rabbitmq, "Consome fila(VerificaPendenciasFechamentoTurma)")
+        
+   
+        
     
 
         
