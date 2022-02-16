@@ -24,11 +24,18 @@ System_Boundary(c2, "SME") {
          System_Boundary(sgp, "Worker SGP") {
                 
             Component(encerrarPlanosAEEEstudantesInativosUseCase, "IEncerrarPlanosAEEEstudantesInativosUseCase", "Interface", "Regras de negócio")
+            Component(notificarUsuarioUseCase, "INotificarUsuarioUseCase", "Interface", "Regras de negócio")
+            Component(salvarNotificacaoCartaIntencoesObservacaoUseCase, "ISalvarNotificacaoCartaIntencoesObservacaoUseCase", "Interface", "Regras de negócio")
+            Component(excluirNotificacaoCartaIntencoesObservacaoUseCase, "IExcluirNotificacaoCartaIntencoesObservacaoUseCase", "Interface", "Regras de negócio")
             
            
         }
 
-        Rel(encerrarPlanosAEEEstudantesInativosUseCase, rabbitmq, "Consome fila(plano aee encerrar inativos)")        
+        Rel(encerrarPlanosAEEEstudantesInativosUseCase, rabbitmq, "Consome fila(plano aee encerrar inativos)")
+        Rel(notificarUsuarioUseCase, rabbitmq, "Consome fila(Notificacao Usuario)")
+        Rel(salvarNotificacaoCartaIntencoesObservacaoUseCase, rabbitmq, "Consome fila(nova Notificacao Observacao Carta Intencoes)")
+        Rel(excluirNotificacaoCartaIntencoesObservacaoUseCase, rabbitmq, "Consome fila(excluir Notificacao Observacao Carta Intencoes)")
+
         
 }
 

@@ -1,0 +1,65 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <cloudinsight/rabbitmq.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Pendências
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {    
+
+        
+        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
+        
+        
+         System_Boundary(sgp, "Worker SGP") {
+                
+            Component(pendenciaAulaUseCase, "IPendenciaAulaUseCase", "Interface", "Regras de negócio")
+            Component(pendenciaAulaDiarioBordoUseCase, "IPendenciaAulaDiarioBordoUseCase", "Interface", "Regras de negócio")
+            Component(pendenciaAulaAvaliacaoUseCase, "IPendenciaAulaAvaliacaoUseCase", "Interface", "Regras de negócio")
+            Component(pendenciaAulaFrequenciaUseCase, "IPendenciaAulaFrequenciaUseCase", "Interface", "Regras de negócio")
+            Component(pendenciaAulaPlanoAulaUseCase, "IPendenciaAulaPlanoAulaUseCase", "Interface", "Regras de negócio")
+            Component(executaVerificacaoPendenciasGeraisUseCase, "IExecutaVerificacaoPendenciasGeraisUseCase", "Interface", "Regras de negócio")
+            Component(executaVerificacaoPendenciasGeraisAulaUseCase, "IExecutaVerificacaoPendenciasGeraisAulaUseCase", "Interface", "Regras de negócio")
+            Component(executaVerificacaoPendenciasGeraisCalendarioUseCase, "IExecutaVerificacaoPendenciasGeraisCalendarioUseCase", "Interface", "Regras de negócio")
+            Component(executaVerificacaoPendenciasGeraisEventosUseCase, "IExecutaVerificacaoPendenciasGeraisEventosUseCase", "Interface", "Regras de negócio")
+            Component(executarExclusaoPendenciasAulaUseCase, "IExecutarExclusaoPendenciasAulaUseCase", "Interface", "Regras de negócio")
+            Component(executarExclusaoPendenciaDiasLetivosInsuficientes, "IExecutarExclusaoPendenciaDiasLetivosInsuficientes", "Interface", "Regras de negócio")
+            
+          
+            
+            
+           
+        }
+
+        Rel(pendenciaAulaUseCase, rabbitmq, "Consome fila(executa Pendencias Aula)")
+        Rel(pendenciaAulaUseCase, rabbitmq, "Inclui nas filas(ExecutaPendenciasAulaDiarioBordo, ExecutaPendenciasAulaAvaliacao, ExecutaPendenciasAulaFrequencia, ExecutaPendenciasAulaPlanoAula)")
+        Rel(pendenciaAulaDiarioBordoUseCase, rabbitmq, "Consome fila(executa Pendencias Aula Diario Bordo)")
+        Rel(pendenciaAulaAvaliacaoUseCase, rabbitmq, "Consome fila(executa Pendencias Aula Avaliacao)")
+        Rel(pendenciaAulaFrequenciaUseCase, rabbitmq, "Consome fila(executaPendenciasAulaFrequencia)")
+        Rel(pendenciaAulaPlanoAulaUseCase, rabbitmq, "Consome fila(executaPendenciasAulaPlanoAula)")
+        Rel(executaVerificacaoPendenciasGeraisUseCase, rabbitmq, "Consome fila(PendenciasGerais)")
+        Rel(executaVerificacaoPendenciasGeraisUseCase, rabbitmq, "Inclui nas filas(PendenciasGeraisAulas, PendenciasGeraisCalendario, PendenciasGeraisEventos)")
+        Rel(executaVerificacaoPendenciasGeraisAulaUseCase, rabbitmq, "Consome fila(PendenciasGeraisAulas)")
+        Rel(executaVerificacaoPendenciasGeraisAulaUseCase, rabbitmq, "Inclui na fila(RotaTratarAtribuicaoPendenciaUsuarios)")
+        Rel(executaVerificacaoPendenciasGeraisCalendarioUseCase, rabbitmq, "Consome fila(PendenciasGeraisCalendario)")
+        Rel(executaVerificacaoPendenciasGeraisEventosUseCase, rabbitmq, "Consome fila(PendenciasGeraisEventos)")
+        Rel(executarExclusaoPendenciasAulaUseCase, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasAula)")
+        Rel(executarExclusaoPendenciaDiasLetivosInsuficientes, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasDiasLetivosInsuficientes)")
+    
+
+        
+}
+
+
+@enduml
+

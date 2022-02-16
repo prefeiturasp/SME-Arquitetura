@@ -23,12 +23,24 @@ System_Boundary(c2, "SME") {
         
          System_Boundary(sgp, "Worker SGP") {
                 
-            Component(encerrarPlanosAEEEstudantesInativosUseCase, "IReceberRelatorioProntoUseCase", "Interface", "Regras de negócio")
+            Component(rotaInserirAulaRecorrencia, "IInserirAulaRecorrenteUseCase", "Interface", "Regras de negócio")
+            Component(rotaAlterarAulaRecorrencia, "IAlterarAulaRecorrenteUseCase", "Interface", "Regras de negócio")
+            Component(rotaExcluirAulaRecorrencia, "IExcluirAulaRecorrenteUseCase", "Interface", "Regras de negócio")
+            Component(criarAulasInfantilAutomaticamenteUseCase, "ICriarAulasInfantilAutomaticamenteUseCase", "Interface", "Regras de negócio")
+            Component(criarAulasInfantilUseCase, "ICriarAulasInfantilUseCase", "Interface", "Regras de negócio")
+            Component(notificarExclusaoAulaComFrequenciaUseCase, "INotificarExclusaoAulaComFrequenciaUseCase", "Interface", "Regras de negócio")
             
            
         }
 
-        Rel(encerrarPlanosAEEEstudantesInativosUseCase, rabbitmq, "Consome fila(Relatorios Prontos)")        
+        Rel(rotaInserirAulaRecorrencia, rabbitmq, "Consome fila(Inserir Aula Recorrencia)")        
+        Rel(rotaAlterarAulaRecorrencia, rabbitmq, "Consome fila(Alterar Aula Recorrencia)")        
+        Rel(rotaExcluirAulaRecorrencia, rabbitmq, "Consome fila(Excluir Aula Recorrencia)")        
+        Rel(rotaExcluirAulaRecorrencia, rabbitmq, "Inclui em 6 filas (NotificacoesDaAulaExcluir, FrequenciaDaAulaExcluir, PlanoAulaDaAulaExcluir, AnotacoesFrequenciaDaAulaExcluir, DiarioBordoDaAulaExcluir, RotaExecutaExclusaoPendenciasAula)")
+        Rel(criarAulasInfantilAutomaticamenteUseCase, rabbitmq, "Consome fila(sincronizar Aulas Infatil)")
+        Rel(criarAulasInfantilAutomaticamenteUseCase, rabbitmq, "Inclui nas filas(sincronizar Aulas Infatil, Logs)")
+        Rel(criarAulasInfantilUseCase, rabbitmq, "Consome fila(criar Aulas Infatil Automaticamente)")
+        Rel(notificarExclusaoAulaComFrequenciaUseCase, rabbitmq, "Consome fila(notificacao Exclusao Aulas Com Frequencia)")
         
 }
 

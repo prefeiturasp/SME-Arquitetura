@@ -23,12 +23,18 @@ System_Boundary(c2, "SME") {
         
          System_Boundary(sgp, "Worker SGP") {
                 
-            Component(encerrarPlanosAEEEstudantesInativosUseCase, "IReceberRelatorioProntoUseCase", "Interface", "Regras de negócio")
+            Component(receberRelatorioProntoUseCase, "IReceberRelatorioProntoUseCase", "Interface", "Regras de negócio")
+            Component(copiarCodigoCorrelacaoUseCase, "ICopiarCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
+            Component(inserirCodigoCorrelacaoUseCase, "IInserirCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
+            
             
            
         }
 
-        Rel(encerrarPlanosAEEEstudantesInativosUseCase, rabbitmq, "Consome fila(Relatorios Prontos)")        
+        Rel(receberRelatorioProntoUseCase, rabbitmq, "Consome fila(Relatorios Prontos)")        
+        Rel(copiarCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(Relatorio Correlacao Copiar)")
+        Rel(inserirCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(Relatorio Correlacao Inserir)")
+
         
 }
 
