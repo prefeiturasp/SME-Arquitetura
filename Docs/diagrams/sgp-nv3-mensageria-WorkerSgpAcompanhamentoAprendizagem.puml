@@ -1,0 +1,51 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <cloudinsight/rabbitmq.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Acompanhamento Aprendizagem
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {    
+
+        
+        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
+        
+        
+         System_Boundary(sgp, "Worker SGP") {
+                
+            Component(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase", "Interface", "Regras de negócio")
+            Component(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase", "Interface", "Regras de negócio")
+            Component(consolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase", "Interface", "Regras de negócio")
+            Component(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, "ICarregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase", "Interface", "Regras de negócio")
+            Component(syncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, "ISyncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase", "Interface", "Regras de negócio")
+            
+            
+           
+        }
+
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAluno)")        
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, rabbitmq, "Inclui na fila(ConsolidarAcompanhamentoAprendizagemAlunoPorUE)")        
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAlunoPorUE)")        
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, rabbitmq, "Inclui na fila(ConsolidarAcompanhamentoAprendizagemAlunoTratar)")
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAlunoTratar)")        
+        Rel(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Consome fila(AjusteImagesAcompanhamentoAprendizagemAlunoCarregar)")        
+        Rel(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Inclui na fila(AjusteImagesAcompanhamentoAprendizagemAlunoCarregar, AjusteImagesAcompanhamentoAprendizagemAlunoSync)")
+        Rel(syncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Consome fila(AjusteImagesAcompanhamentoAprendizagemAlunoSync)")        
+     
+
+        
+}
+
+
+@enduml
+

@@ -25,7 +25,30 @@ System_Boundary(c2, "SME") {
                 
             Component(calculoFrequenciaTurmaDisciplinaUseCase, "ICalculoFrequenciaTurmaDisciplinaUseCase", "Interface", "Regras de negócio")
             Component(calculoFrequenciaTurmaDisciplinaUseCase2, "ICalculoFrequenciaTurmaDisciplinaUseCase", "Interface", "Regras de negócio")
-         
+            Component(notificacaoFrequenciaUeUseCase, "INotificacaoFrequenciaUeUseCase", "Interface", "Regras de negócio")
+            Component(notificarCompensacaoAusenciaUseCase, "INotificarCompensacaoAusenciaUseCase", "Interface", "Regras de negócio")
+            Component(consolidarFrequenciaTurmasUseCase, "IConsolidarFrequenciaTurmasUseCase", "Interface", "Regras de negócio")
+            Component(consolidarFrequenciaTurmasPorAnoUseCase, "IConsolidarFrequenciaTurmasPorAnoUseCase", "Interface", "Regras de negócio")
+            Component(consolidarFrequenciaPorTurmaUseCase, "IConsolidarFrequenciaPorTurmaUseCase", "Interface", "Regras de negócio")
+            Component(alterarAulaFrequenciaTratarUseCase, "IAlterarAulaFrequenciaTratarUseCase", "Interface", "Regras de negócio")
+            Component(conciliacaoFrequenciaTurmasSyncUseCase, "IConciliacaoFrequenciaTurmasSyncUseCase", "Interface", "Regras de negócio")
+            Component(calcularFrequenciaGeralUseCase, "ICalcularFrequenciaGeralUseCase", "Interface", "Regras de negócio")
+            Component(conciliacaoFrequenciaTurmasAlunosSyncUseCase, "IConciliacaoFrequenciaTurmasAlunosSyncUseCase", "Interface", "Regras de negócio")
+            Component(conciliacaoFrequenciaTurmasPorPeriodoUseCase, "IConciliacaoFrequenciaTurmasPorPeriodoUseCase", "Interface", "Regras de negócio")
+            Component(validacaoAusenciaConcolidacaoFrequenciaTurmaUseCase, "IValidacaoAusenciaConcolidacaoFrequenciaTurmaUseCase", "Interface", "Regras de negócio")
+            Component(conciliacaoFrequenciaTurmasAlunosBuscarUseCase, "IConciliacaoFrequenciaTurmasAlunosBuscarUseCase", "Interface", "Regras de negócio")
+            Component(notificarAlunosFaltososUseCase, "INotificarAlunosFaltososUseCase", "Interface", "Regras de negócio")            
+            Component(carregarRegistroFrequenciaAlunosUseCase, "ICarregarRegistroFrequenciaAlunosUseCase", "Interface", "Regras de negócio")            
+            Component(executarSincronizacaoRegistroFrequenciaAlunosUseCase, "IExecutarSincronizacaoRegistroFrequenciaAlunosUseCase", "Interface", "Regras de negócio")            
+            Component(excluirFrequenciaPorAulaIdUseCase, "IExcluirFrequenciaPorAulaIdUseCase", "Interface", "Regras de negócio")            
+            Component(excluirAnotacoesFrequenciaPorAulaIdUseCase, "IExcluirAnotacoesFrequenciaPorAulaIdUseCase", "Interface", "Regras de negócio")            
+            Component(consolidacaoDashBoardFrequenciaPorDataETipoUseCase, "IConsolidacaoDashBoardFrequenciaPorDataETipoUseCase", "Interface", "Regras de negócio")            
+            Component(executaConsolidacaoDiariaDashBoardFrequenciaUseCase, "IExecutaConsolidacaoDiariaDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")            
+            Component(executaConsolidacaoSemanalDashBoardFrequenciaUseCase, "IExecutaConsolidacaoSemanalDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")            
+            Component(executaConsolidacaoMensalDashBoardFrequenciaUseCase, "IExecutaConsolidacaoMensalDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")            
+            Component(executarNotificacaoRegistroFrequenciaUseCase, "IExecutarNotificacaoRegistroFrequenciaUseCase", "Interface", "Regras de negócio")            
+            Component(executarNotificacaoAlunosFaltososBimestreUseCase, "IExecutarNotificacaoAlunosFaltososBimestreUseCase", "Interface", "Regras de negócio")            
+            
             
             
            
@@ -34,7 +57,41 @@ System_Boundary(c2, "SME") {
         Rel(calculoFrequenciaTurmaDisciplinaUseCase, rabbitmq, "Consome fila(Calculo Frequencia Por Turma Componente)")
         Rel(calculoFrequenciaTurmaDisciplinaUseCase, rabbitmq, "Inclui na fila(CalculoFrequenciaPorTurmaComponente)")
         Rel(calculoFrequenciaTurmaDisciplinaUseCase2, rabbitmq, "Consome fila(Conciliacao Calculo Frequencia Por Turma Componente)")
-                
+        Rel(notificacaoFrequenciaUeUseCase, rabbitmq, "Consome fila(NotificacaoFrequenciaUe)")
+        Rel(notificarCompensacaoAusenciaUseCase, rabbitmq, "Consome fila(NotificarCompensacaoAusencia)")
+        Rel(consolidarFrequenciaTurmasUseCase, rabbitmq, "Consome fila(ConsolidacaoFrequenciasTurmasCarregar)")
+        Rel(consolidarFrequenciaTurmasUseCase, rabbitmq, "Inclui na fila(ConsolidarFrequenciasTurmasNoAno)")
+        Rel(consolidarFrequenciaTurmasPorAnoUseCase, rabbitmq, "Consome fila(ConsolidarFrequenciasTurmasNoAno)")
+        Rel(consolidarFrequenciaTurmasPorAnoUseCase, rabbitmq, "Inclui na fila(ConsolidarFrequenciasPorTurma)")
+        Rel(consolidarFrequenciaPorTurmaUseCase, rabbitmq, "Consome fila(ConsolidarFrequenciasPorTurma)")
+        Rel(alterarAulaFrequenciaTratarUseCase, rabbitmq, "Consome fila(AlterarAulaFrequenciaTratar)")
+        Rel(alterarAulaFrequenciaTratarUseCase, rabbitmq, "Inclui na fila(ValidacaoAusenciaConciliacaoFrequenciaTurma)")
+        Rel(conciliacaoFrequenciaTurmasSyncUseCase, rabbitmq, "Consome fila(ConciliacaoFrequenciaTurmasSync)")
+        Rel(conciliacaoFrequenciaTurmasSyncUseCase, rabbitmq, "Inclui na fila(ConciliacaoFrequenciaTurmaPorPeriodo)")
+        Rel(calcularFrequenciaGeralUseCase, rabbitmq, "Consome fila(CalcularFrequenciaGeralSync)")
+        Rel(calcularFrequenciaGeralUseCase, rabbitmq, "Inclui na fila(CalculoFrequenciaPorTurmaComponente)")
+        Rel(conciliacaoFrequenciaTurmasAlunosSyncUseCase, rabbitmq, "Consome fila(ConciliacaoFrequenciaTurmasAlunosSync)")
+        Rel(conciliacaoFrequenciaTurmasAlunosSyncUseCase, rabbitmq, "Inclui na fila(ConciliacaoFrequenciaTurmasAlunosBuscar)")
+        Rel(conciliacaoFrequenciaTurmasPorPeriodoUseCase, rabbitmq, "Consome fila(ConciliacaoFrequenciaTurmaPorPeriodo)")
+        Rel(conciliacaoFrequenciaTurmasPorPeriodoUseCase, rabbitmq, "Inclui na fila(ValidacaoAusenciaConciliacaoFrequenciaTurma)")
+        Rel(validacaoAusenciaConcolidacaoFrequenciaTurmaUseCase, rabbitmq, "Consome fila(ValidacaoAusenciaConciliacaoFrequenciaTurma)")
+        Rel(validacaoAusenciaConcolidacaoFrequenciaTurmaUseCase, rabbitmq, "Inclui na fila(ConciliacaoCalculoFrequenciaPorTurmaComponenteValidacaoAusenciaConciliacaoFrequenciaTurma)")
+        Rel(conciliacaoFrequenciaTurmasAlunosBuscarUseCase, rabbitmq, "Consome fila(ConciliacaoFrequenciaTurmasAlunosBuscar)")
+        Rel(conciliacaoFrequenciaTurmasAlunosBuscarUseCase, rabbitmq, "Inclui na fila(CalculoFrequenciaPorTurmaComponente)")
+        Rel(conciliacaoFrequenciaTurmasAlunosBuscarUseCase, rabbitmq, "Consome fila(ConciliacaoFrequenciaTurmasAlunosBuscar)")
+        Rel(notificarAlunosFaltososUseCase, rabbitmq, "Consome fila(NotificacaoAlunosFaltosos)")
+        Rel(carregarRegistroFrequenciaAlunosUseCase, rabbitmq, "Consome fila(CarregarDadosAlunosFrequenciaMigracao)")
+        Rel(carregarRegistroFrequenciaAlunosUseCase, rabbitmq, "Inclui na fila(SincronizarDadosAlunosFrequenciaMigracao)")
+        Rel(executarSincronizacaoRegistroFrequenciaAlunosUseCase, rabbitmq, "Consome fila(SincronizarDadosAlunosFrequenciaMigracao)")
+        Rel(excluirFrequenciaPorAulaIdUseCase, rabbitmq, "Consome fila(FrequenciaDaAulaExcluir)")
+        Rel(excluirAnotacoesFrequenciaPorAulaIdUseCase, rabbitmq, "Consome fila(AnotacoesFrequenciaDaAulaExcluir)")
+        Rel(consolidacaoDashBoardFrequenciaPorDataETipoUseCase, rabbitmq, "Consome fila(ConsolidacaoDashBoardFrequencia)")
+        Rel(executaConsolidacaoDiariaDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoDashBoardFrequencia)")
+        Rel(executaConsolidacaoSemanalDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoSemanalDashBoardFrequencia)")
+        Rel(executaConsolidacaoMensalDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoMensalDashBoardFrequencia)")
+        Rel(executarNotificacaoRegistroFrequenciaUseCase, rabbitmq, "Consome fila(NotifificarRegistroFrequencia)")
+        Rel(executarNotificacaoAlunosFaltososBimestreUseCase, rabbitmq, "Consome fila(NotificarAlunosFaltososBimestre)")
+            
      
 
         
@@ -42,3 +99,5 @@ System_Boundary(c2, "SME") {
 
 
 @enduml
+
+

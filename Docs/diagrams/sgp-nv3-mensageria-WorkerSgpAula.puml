@@ -29,6 +29,16 @@ System_Boundary(c2, "SME") {
             Component(criarAulasInfantilAutomaticamenteUseCase, "ICriarAulasInfantilAutomaticamenteUseCase", "Interface", "Regras de negócio")
             Component(criarAulasInfantilUseCase, "ICriarAulasInfantilUseCase", "Interface", "Regras de negócio")
             Component(notificarExclusaoAulaComFrequenciaUseCase, "INotificarExclusaoAulaComFrequenciaUseCase", "Interface", "Regras de negócio")
+            Component(carregarUesTurmasRegenciaAulaAutomaticaUseCase, "ICarregarUesTurmasRegenciaAulaAutomaticaUseCase", "Interface", "Regras de negócio")
+            Component(sincronizarUeTurmaAulaRegenciaAutomaticaUseCase, "ISincronizarUeTurmaAulaRegenciaAutomaticaUseCase", "Interface", "Regras de negócio")
+            Component(sincronizarAulasRegenciaAutomaticamenteUseCase, "ISincronizarAulasRegenciaAutomaticamenteUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoAulasPrevistrasSyncUseCase, "INotificacaoAulasPrevistrasSyncUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoAulasPrevistrasUseCase, "INotificacaoAulasPrevistrasUseCase", "Interface", "Regras de negócio")
+            Component(excluirNotificacoesPorAulaIdUseCase, "IExcluirNotificacoesPorAulaIdUseCase", "Interface", "Regras de negócio")
+            Component(excluirPlanoAulaPorAulaIdUseCase, "IExcluirPlanoAulaPorAulaIdUseCase", "Interface", "Regras de negócio")
+            
+            
+            
             
            
         }
@@ -41,7 +51,18 @@ System_Boundary(c2, "SME") {
         Rel(criarAulasInfantilAutomaticamenteUseCase, rabbitmq, "Inclui nas filas(sincronizar Aulas Infatil, Logs)")
         Rel(criarAulasInfantilUseCase, rabbitmq, "Consome fila(criar Aulas Infatil Automaticamente)")
         Rel(notificarExclusaoAulaComFrequenciaUseCase, rabbitmq, "Consome fila(notificacao Exclusao Aulas Com Frequencia)")
-        
+        Rel(carregarUesTurmasRegenciaAulaAutomaticaUseCase, rabbitmq, "Consome fila(CarregarDadosUeTurmaRegenciaAutomaticamente)")
+        Rel(carregarUesTurmasRegenciaAulaAutomaticaUseCase, rabbitmq, "Inclui na fila(SincronizarDadosUeTurmaRegenciaAutomaticamente)")
+        Rel(sincronizarUeTurmaAulaRegenciaAutomaticaUseCase, rabbitmq, "Consome fila(SincronizarDadosUeTurmaRegenciaAutomaticamente)")
+        Rel(sincronizarUeTurmaAulaRegenciaAutomaticaUseCase, rabbitmq, "Inclui na fila(SincronizarAulasRegenciaAutomaticamente)")
+        Rel(sincronizarAulasRegenciaAutomaticamenteUseCase, rabbitmq, "Consome fila(SincronizarAulasRegenciaAutomaticamente)")
+        Rel(sincronizarAulasRegenciaAutomaticamenteUseCase, rabbitmq, "Inclui na fila(RotaNotificacaoExclusaoAulasComFrequencia)")
+        Rel(notificacaoAulasPrevistrasSyncUseCase, rabbitmq, "Consome fila(NotificacaoAulasPrevistasSync)")
+        Rel(notificacaoAulasPrevistrasSyncUseCase, rabbitmq, "Inclui na fila(NotificacaoAulasPrevistas)")
+        Rel(notificacaoAulasPrevistrasUseCase, rabbitmq, "Consome fila(NotificacaoAulasPrevistas)")
+        Rel(excluirNotificacoesPorAulaIdUseCase, rabbitmq, "Consome fila(NotificacoesDaAulaExcluir)")
+        Rel(excluirPlanoAulaPorAulaIdUseCase, rabbitmq, "Consome fila(PlanoAulaDaAulaExcluir)")
+     
 }
 
 

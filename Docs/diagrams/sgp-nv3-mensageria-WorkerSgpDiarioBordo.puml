@@ -26,17 +26,19 @@ System_Boundary(c2, "SME") {
             Component(notificarDiarioBordoObservacaoUseCase, "INotificarDiarioBordoObservacaoUseCase", "Interface", "Regras de negócio")
             Component(alterarNotificacaoObservacaoDiarioBordoUseCase, "IAlterarNotificacaoObservacaoDiarioBordoUseCase", "Interface", "Regras de negócio")
             Component(excluirNotificacaoDiarioBordoUseCase, "IExcluirNotificacaoDiarioBordoUseCase", "Interface", "Regras de negócio")
-            
-         
-            
-            
-           
+            Component(consolidarDiariosBordoCarregarUseCase, "IConsolidarDiariosBordoCarregarUseCase", "Interface", "Regras de negócio")
+            Component(consolidarDiariosBordoPorUeTratarUseCase, "IConsolidarDiariosBordoPorUeTratarUseCase", "Interface", "Regras de negócio")
+           Component(excluirDiarioBordoPorAulaIdUseCase, "IExcluirDiarioBordoPorAulaIdUseCase", "Interface", "Regras de negócio")
         }
 
         Rel(notificarDiarioBordoObservacaoUseCase, rabbitmq, "Consome fila(notificacao Nova Observacao Diario Bordo)")
         Rel(alterarNotificacaoObservacaoDiarioBordoUseCase, rabbitmq, "Consome fila(notificacao Alterar Observacao Diario Bordo)")
         Rel(excluirNotificacaoDiarioBordoUseCase, rabbitmq, "Consome fila(excluir Notificacao Diario Bordo)")
-
+        Rel(consolidarDiariosBordoCarregarUseCase, rabbitmq, "Consome fila(ConsolidarDiariosBordoCarregar)")
+        Rel(consolidarDiariosBordoCarregarUseCase, rabbitmq, "Publica na fila(ConsolidarDiariosBordoPorUeTratar)")
+        Rel(consolidarDiariosBordoPorUeTratarUseCase, rabbitmq, "Publica na fila(ConsolidarDiariosBordoPorUeTratar)")
+        Rel(excluirDiarioBordoPorAulaIdUseCase, rabbitmq, "Consome fila(DiarioBordoDaAulaExcluir)")
+        Rel(excluirDiarioBordoPorAulaIdUseCase, rabbitmq, "Publica na fila(RotaExcluirNotificacaoDiarioBordo)")
         
        
 

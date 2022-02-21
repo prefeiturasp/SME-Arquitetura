@@ -25,6 +25,9 @@ System_Boundary(c2, "SME") {
                 
             Component(salvarNotificacaoDevolutivaUseCase, "ISalvarNotificacaoDevolutivaUseCase", "Interface", "Regras de negócio")
             Component(excluirNotificacaoDevolutivaUseCase, "IExcluirNotificacaoDevolutivaUseCase", "Interface", "Regras de negócio")
+            Component(consolidarDevolutivasPorTurmaInfantilUseCase, "IConsolidarDevolutivasPorTurmaInfantilUseCase", "Interface", "Regras de negócio")
+            Component(consolidarDevolutivasPorTurmaUseCase, "IConsolidarDevolutivasPorTurmaUseCase", "Interface", "Regras de negócio")
+            
          
             
            
@@ -32,7 +35,9 @@ System_Boundary(c2, "SME") {
 
         Rel(salvarNotificacaoDevolutivaUseCase, rabbitmq, "Consome fila(nova Notificacao Devolutiva)")        
         Rel(excluirNotificacaoDevolutivaUseCase, rabbitmq, "Consome fila(excluir Notificacao Devolutiva)")
-     
+        Rel(consolidarDevolutivasPorTurmaInfantilUseCase, rabbitmq, "Consome fila(ConsolidarDevolutivasPorTurmaInfantil)")
+        Rel(consolidarDevolutivasPorTurmaInfantilUseCase, rabbitmq, "Publica na fila(ConsolidarDevolutivasPorTurma)")
+        Rel(consolidarDevolutivasPorTurmaUseCase, rabbitmq, "Consome fila(ConsolidarDevolutivasPorTurma)")
 }
 
 

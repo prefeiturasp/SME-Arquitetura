@@ -24,11 +24,30 @@ System_Boundary(c2, "SME") {
          System_Boundary(sgp, "Worker SGP") {
                 
             Component(encerrarPlanosAEEEstudantesInativosUseCase, "IEncerrarPlanosAEEEstudantesInativosUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoConclusaoEncaminhamentoAEEUseCase, "INotificacaoConclusaoEncaminhamentoAEEUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoEncerramentoEncaminhamentoAEEUseCase, "INotificacaoEncerramentoEncaminhamentoAEEUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoDevolucaoEncaminhamentoAEEUseCase, "INotificacaoDevolucaoEncaminhamentoAEEUseCase", "Interface", "Regras de negócio")
+            Component(notificarPlanosAEEExpiradosUseCase, "INotificarPlanosAEEExpiradosUseCase", "Interface", "Regras de negócio")
+            Component(notificarPlanosAEEEmAbertoUseCase, "INotificarPlanosAEEEmAbertoUseCase", "Interface", "Regras de negócio")
+            Component(enviarNotificacaoReestruturacaoPlanoAEEUseCase, "IEnviarNotificacaoReestruturacaoPlanoAEEUseCase", "Interface", "Regras de negócio")
+            Component(enviarNotificacaoCriacaoPlanoAEEUseCase, "IEnviarNotificacaoCriacaoPlanoAEEUseCase", "Interface", "Regras de negócio")
+            Component(enviarNotificacaoEncerramentoPlanoAEEUseCase, "IEnviarNotificacaoEncerramentoPlanoAEEUseCase", "Interface", "Regras de negócio")
+            
+            
+            
             
            
         }
 
         Rel(encerrarPlanosAEEEstudantesInativosUseCase, rabbitmq, "Consome fila(plano aee encerrar inativos)")        
+        Rel(notificacaoConclusaoEncaminhamentoAEEUseCase, rabbitmq, "Consome fila(NotificacaoRegistroConclusaoEncaminhamentoAEE)")
+        Rel(notificacaoEncerramentoEncaminhamentoAEEUseCase, rabbitmq, "Consome fila(NotificacaoEncerramentoEncaminhamentoAEE)")
+        Rel(notificacaoDevolucaoEncaminhamentoAEEUseCase, rabbitmq, "Consome fila(NotificacaoDevolucaoEncaminhamentoAEE)")
+        Rel(notificarPlanosAEEExpiradosUseCase, rabbitmq, "Consome fila(NotificarPlanoAEEExpirado)")
+        Rel(notificarPlanosAEEEmAbertoUseCase, rabbitmq, "Consome fila(NotificarPlanoAEEEmAberto)")
+        Rel(enviarNotificacaoReestruturacaoPlanoAEEUseCase, rabbitmq, "Consome fila(NotificarPlanoAEEReestruturado)")
+        Rel(enviarNotificacaoCriacaoPlanoAEEUseCase, rabbitmq, "Consome fila(NotificarCriacaoPlanoAEE)")
+        Rel(enviarNotificacaoEncerramentoPlanoAEEUseCase, rabbitmq, "Consome fila(NotificarPlanoAEEEncerrado)")
         
 }
 

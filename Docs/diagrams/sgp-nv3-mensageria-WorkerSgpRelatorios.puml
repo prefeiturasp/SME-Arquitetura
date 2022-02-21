@@ -26,6 +26,8 @@ System_Boundary(c2, "SME") {
             Component(receberRelatorioProntoUseCase, "IReceberRelatorioProntoUseCase", "Interface", "Regras de negócio")
             Component(copiarCodigoCorrelacaoUseCase, "ICopiarCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
             Component(inserirCodigoCorrelacaoUseCase, "IInserirCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
+            Component(rabbitDeadletterSrTratarUseCase, "IRabbitDeadletterSrTratarUseCase", "Interface", "Regras de negócio")
+            
             
             
            
@@ -34,6 +36,7 @@ System_Boundary(c2, "SME") {
         Rel(receberRelatorioProntoUseCase, rabbitmq, "Consome fila(Relatorios Prontos)")        
         Rel(copiarCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(Relatorio Correlacao Copiar)")
         Rel(inserirCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(Relatorio Correlacao Inserir)")
+        Rel(rabbitDeadletterSrTratarUseCase, rabbitmq, "Consome fila(RabbitSRDeadletterTratar)")
 
         
 }

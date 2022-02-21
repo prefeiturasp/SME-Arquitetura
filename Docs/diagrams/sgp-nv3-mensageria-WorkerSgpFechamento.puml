@@ -23,18 +23,59 @@ System_Boundary(c2, "SME") {
         
          System_Boundary(sgp, "Worker SGP") {
                 
-            Component(notificarResultadoInsatisfatorioUseCase, "INotificarResultadoInsatisfatorioUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoAndamentoFechamentoUseCase, "INotificacaoAndamentoFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoUeFechamentosInsuficientesUseCase, "INotificacaoUeFechamentosInsuficientesUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoInicioFimPeriodoFechamentoUseCase, "INotificacaoInicioFimPeriodoFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoInicioPeriodoFechamentoUEUseCase, "INotificacaoInicioPeriodoFechamentoUEUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoFimPeriodoFechamentoUEUseCase, "INotificacaoFimPeriodoFechamentoUEUseCase", "Interface", "Regras de negócio")
+            Component(executarConsolidacaoTurmaGeralUseCase, "IExecutarConsolidacaoTurmaGeralUseCase", "Interface", "Regras de negócio")
+            Component(executarConsolidacaoTurmaUseCase, "IExecutarConsolidacaoTurmaUseCase", "Interface", "Regras de negócio")
+            Component(executarConsolidacaoTurmaFechamentoUseCase, "IExecutarConsolidacaoTurmaFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(executarConsolidacaoTurmaFechamentoComponenteUseCase, "IExecutarConsolidacaoTurmaFechamentoComponenteUseCase", "Interface", "Regras de negócio")
+            Component(notificarFechamentoReaberturaUseCase, "INotificarFechamentoReaberturaUseCase", "Interface", "Regras de negócio")
+            Component(notificarFechamentoReaberturaDREUseCase, "INotificarFechamentoReaberturaDREUseCase", "Interface", "Regras de negócio")
+            Component(notificarFechamentoReaberturaUEUseCase, "INotificarFechamentoReaberturaUEUseCase", "Interface", "Regras de negócio")
+            Component(varreduraFechamentosEmProcessamentoPendentesUseCase, "IVarreduraFechamentosEmProcessamentoPendentesUseCase", "Interface", "Regras de negócio")
+            Component(notificacaoFrequencia, "INotificacaoFrequencia", "Interface", "Regras de negócio")
+            Component(gerarNotificacaoAlteracaoLimiteDias, "IGerarNotificacaoAlteracaoLimiteDias", "Interface", "Regras de negócio")
+            Component(verificarPendenciasFechamentoTurmaDisciplina, "IVerificarPendenciasFechamentoTurmaDisciplina", "Interface", "Regras de negócio")
+            Component(alterarPeriodosComHierarquiaInferiorFechamento, "IAlterarPeriodosComHierarquiaInferiorFechamento", "Interface", "Regras de negócio")
+            Component(notificacaoPeriodoFechamentoReaberturaIniciando, "INotificacaoPeriodoFechamentoReaberturaIniciando", "Interface", "Regras de negócio")
+            Component(notificacaoPeriodoFechamentoReaberturaEncerrando, "INotificacaoPeriodoFechamentoReaberturaEncerrando", "Interface", "Regras de negócio")
+            
             
             
             
            
         }
 
-        Rel(notificarResultadoInsatisfatorioUseCase, rabbitmq, "Consome fila(Notificacao Resultado Insatisfatorio)")        
-        
-
+        Rel(notificacaoAndamentoFechamentoUseCase, rabbitmq, "Consome fila(Notificacao Andamento Fechamento)")        
+        Rel(notificacaoUeFechamentosInsuficientesUseCase, rabbitmq, "Consome fila(NotificacaoUeFechamentosInsuficientes)") 
+        Rel(notificacaoInicioFimPeriodoFechamentoUseCase, rabbitmq, "Consome fila(NotificacaoInicioFimPeriodoFechamento)")
+        Rel(notificacaoInicioFimPeriodoFechamentoUseCase, rabbitmq, "Publica nas filas(NotificacaoInicioPeriodoFechamentoUE, NotificacaoFimPeriodoFechamentoUE)")
+        Rel(notificacaoInicioPeriodoFechamentoUEUseCase, rabbitmq, "Consome fila(NotificacaoInicioPeriodoFechamentoUE)")
+        Rel(notificacaoFimPeriodoFechamentoUEUseCase, rabbitmq, "Consome fila(NotificacaoFimPeriodoFechamentoUE)")
+        Rel(executarConsolidacaoTurmaGeralUseCase, rabbitmq, "Consome fila(ConsolidarTurmaSync)")
+        Rel(executarConsolidacaoTurmaUseCase, rabbitmq, "Consome fila(ConsolidarTurmaTratar)")
+        Rel(executarConsolidacaoTurmaUseCase, rabbitmq, "Publica nas filas(ConsolidarTurmaConselhoClasseSync, ConsolidarTurmaFechamentoSync)")
+        Rel(executarConsolidacaoTurmaFechamentoUseCase, rabbitmq, "Consome fila(ConsolidarTurmaFechamentoSync)")
+        Rel(executarConsolidacaoTurmaFechamentoUseCase, rabbitmq, "Publica na fila(ConsolidarTurmaFechamentoComponenteTratar)")
+        Rel(executarConsolidacaoTurmaFechamentoComponenteUseCase, rabbitmq, "Consome fila(ConsolidarTurmaFechamentoComponenteTratar)")
+        Rel(notificarFechamentoReaberturaUseCase, rabbitmq, "Consome fila(NotificacaoFechamentoReabertura)")
+        Rel(notificarFechamentoReaberturaUseCase, rabbitmq, "Publica na fila(NotificacaoFechamentoReaberturaDRE)")
+        Rel(notificarFechamentoReaberturaDREUseCase, rabbitmq, "Consome fila(NotificacaoFechamentoReaberturaDRE)")
+        Rel(notificarFechamentoReaberturaDREUseCase, rabbitmq, "Publica na fila(NotificacaoFechamentoReaberturaUE)")
+        Rel(notificarFechamentoReaberturaUEUseCase, rabbitmq, "Consome fila(NotificacaoFechamentoReaberturaUE)")
+        Rel(varreduraFechamentosEmProcessamentoPendentesUseCase, rabbitmq, "Consome fila(VarreduraFechamentosTurmaDisciplinaEmProcessamentoPendentes)")
+        Rel(notificacaoFrequencia, rabbitmq, "Consome fila(NotificacaoFrequencia)")
+        Rel(gerarNotificacaoAlteracaoLimiteDias, rabbitmq, "Consome fila(GerarNotificacaoAlteracaoLimiteDias)")
+        Rel(verificarPendenciasFechamentoTurmaDisciplina, rabbitmq, "Consome fila(VerificarPendenciasFechamentoTurmaDisciplina)")
+        Rel(alterarPeriodosComHierarquiaInferiorFechamento, rabbitmq, "Consome fila(AlterarPeriodosComHierarquiaInferiorFechamento)")
+        Rel(notificacaoPeriodoFechamentoReaberturaIniciando, rabbitmq, "Consome fila(NotificacaoPeriodoFechamentoReaberturaIniciando)")
+        Rel(notificacaoPeriodoFechamentoReaberturaEncerrando, rabbitmq, "Consome fila(NotificacaoPeriodoFechamentoReaberturaEncerrando)")
         
 }
 
 
 @enduml
+

@@ -40,13 +40,19 @@ System_Boundary(c2, "SME") {
             Component(executaVerificacaoGeracaoPendenciaAusenciaFechamentoUseCase, "IExecutaVerificacaoGeracaoPendenciaAusenciaFechamentoUseCase", "Interface", "Regras de negócio")
             Component(executarExclusaoPendenciasAusenciaFechamentoUseCase, "IExecutarExclusaoPendenciasAusenciaFechamentoUseCase", "Interface", "Regras de negócio")
             Component(verificaPendenciasFechamentoUseCase, "IVerificaPendenciasFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(gerarPendenciasFechamentoUseCase, "IGerarPendenciasFechamentoUseCase", "Interface", "Regras de negócio")
+            Component(gerarPendenciaAusenciaRegistroIndividualUseCase, "IGerarPendenciaAusenciaRegistroIndividualUseCase", "Interface", "Regras de negócio")
+            Component(atualizarPendenciaRegistroIndividualUseCase, "IAtualizarPendenciaRegistroIndividualUseCase", "Interface", "Regras de negócio")
+            Component(tratarAtribuicaoPendenciasUsuariosUseCase, "ITratarAtribuicaoPendenciasUsuariosUseCase", "Interface", "Regras de negócio")
+            Component(cargaAtribuicaoPendenciasPerfilUsuarioUseCase, "ICargaAtribuicaoPendenciasPerfilUsuarioUseCase", "Interface", "Regras de negócio")
+            Component(removerAtribuicaoPendenciasUsuariosUseCase, "IRemoverAtribuicaoPendenciasUsuariosUseCase", "Interface", "Regras de negócio")
+            Component(removerAtribuicaoPendenciasUsuariosUeUseCase, "IRemoverAtribuicaoPendenciasUsuariosUeUseCase", "Interface", "Regras de negócio")
+            Component(removerAtribuicaoPendenciasUsuariosUeFuncionarioUseCase, "IRemoverAtribuicaoPendenciasUsuariosUeFuncionarioUseCase", "Interface", "Regras de negócio")
+            Component(gerarPendenciaValidadePlanoAEEUseCase, "IGerarPendenciaValidadePlanoAEEUseCase", "Interface", "Regras de negócio")
             
             
             
-          
             
-            
-           
         }
 
         Rel(pendenciaAulaUseCase, rabbitmq, "Consome fila(executa Pendencias Aula)")
@@ -69,6 +75,21 @@ System_Boundary(c2, "SME") {
         Rel(executaVerificacaoGeracaoPendenciaAusenciaFechamentoUseCase, rabbitmq, "Consome fila(ExecutaVerificacaoPendenciasAusenciaFechamento)")
         Rel(executarExclusaoPendenciasAusenciaFechamentoUseCase, rabbitmq, "Consome fila(ExecutaExclusaoPendenciasAusenciaFechamento)")
         Rel(verificaPendenciasFechamentoUseCase, rabbitmq, "Consome fila(VerificaPendenciasFechamentoTurma)")
+        Rel(gerarPendenciasFechamentoUseCase, rabbitmq, "Consome fila(GeracaoPendenciasFechamento)")
+        Rel(gerarPendenciasFechamentoUseCase, rabbitmq, "Publica na fila(ConsolidarTurmaFechamentoSync)")
+        Rel(gerarPendenciaAusenciaRegistroIndividualUseCase, rabbitmq, "Consome fila(PendenciaAusenciaRegistroIndividual)")
+        Rel(atualizarPendenciaRegistroIndividualUseCase, rabbitmq, "Consome fila(AtualizarPendenciaAusenciaRegistroIndividual)")
+        Rel(tratarAtribuicaoPendenciasUsuariosUseCase, rabbitmq, "Consome fila(TratarAtribuicaoPendenciaUsuarios)")
+        Rel(cargaAtribuicaoPendenciasPerfilUsuarioUseCase, rabbitmq, "Consome fila(cargaAtribuicaoPendenciaPerfilUsuario)")
+        Rel(cargaAtribuicaoPendenciasPerfilUsuarioUseCase, rabbitmq, "Publica na fila(TratarAtribuicaoPendenciaUsuarios)")
+        Rel(removerAtribuicaoPendenciasUsuariosUseCase, rabbitmq, "Consome fila(RemoverAtribuicaoPendenciaUsuarios)")
+        Rel(removerAtribuicaoPendenciasUsuariosUseCase, rabbitmq, "Publica nas filas(RemoverAtribuicaoPendenciaUsuariosUe, TratarAtribuicaoPendenciaUsuarios)")
+        Rel(removerAtribuicaoPendenciasUsuariosUeUseCase, rabbitmq, "Consome fila(RemoverAtribuicaoPendenciaUsuariosUe)")
+        Rel(removerAtribuicaoPendenciasUsuariosUeUseCase, rabbitmq, "Publica nas filas(RemoverAtribuicaoPendenciaUsuariosUeFuncionario, TratarAtribuicaoPendenciaUsuarios)")
+        Rel(removerAtribuicaoPendenciasUsuariosUeFuncionarioUseCase, rabbitmq, "Consome Fila(RotaRemoverAtribuicaoPendenciaUsuariosUeFuncionario)")
+        Rel(removerAtribuicaoPendenciasUsuariosUeFuncionarioUseCase, rabbitmq, "Publica na fila(TratarAtribuicaoPendenciaUsuarios)")
+        Rel(gerarPendenciaValidadePlanoAEEUseCase, rabbitmq, "Consome Fila(GerarPendenciaValidadePlanoAEE)")
+        
         
    
         
