@@ -1,0 +1,55 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <cloudinsight/rabbitmq.puml>
+!include <cloudinsight/memcached.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Api x Cache x Memory Get Async
+
+SHOW_PERSON_OUTLINE()
+
+
+System_Boundary(c2, "SME") {    
+
+        
+        ContainerDb(cacheMemory, "Cache", "Memory", $sprite="memcached")
+        
+    
+         
+         Component(consultasDisciplina, "IConsultasDisciplina", "Interface", "Regras de negócio")
+         Component(consultasObjetivoAprendizagem, "IConsultasObjetivoAprendizagem", "Interface", "Regras de negócio")
+         Component(obterComponentesCurricularesDoProfessorCJNaTurmaQuery, "ObterComponentesCurricularesDoProfessorCJNaTurmaQueryHandler", "Mediator Handler", "Lógica para obter dados")
+         Component(obterComponentesCurricularesDoProfessorNaTurmaQuery, "ObterComponentesCurricularesDoProfessorNaTurmaQueryHandler", "Mediator Handler", "Lógica para obter dados")
+         Component(obterMotivosAusenciaQueryHandler, "ObterMotivosAusenciaQueryHandlerHandler", "Mediator Handler", "Lógica para obter dados")
+         Component(obterFimPeriodoRecorrenciaQueryHandler, "ObterMotivosAusenciaQueryHandlerHandler", "Mediator Handler", "Lógica para obter dados")
+         Component(obterTipoAvaliacaoBimestralQueryHandler, "ObterTipoAvaliacaoBimestralQueryHandler", "Mediator Handler", "Lógica para obter dados")
+         Component(servicoUsuario, "IServicoUsuario", "Interface", "Regras de negócio")
+         
+            
+           
+        
+
+         
+        Rel(consultasDisciplina, cacheMemory, "Obtem/Persiste")
+        Rel(consultasObjetivoAprendizagem, cacheMemory, "Obtem/Persiste")
+        Rel(obterComponentesCurricularesDoProfessorCJNaTurmaQuery, cacheMemory, "Obtem/Persiste")
+        Rel(obterComponentesCurricularesDoProfessorNaTurmaQuery, cacheMemory, "Obtem/Persiste")
+        Rel(obterMotivosAusenciaQueryHandler, cacheMemory, "Obtem/Persiste")
+        Rel(obterFimPeriodoRecorrenciaQueryHandler, cacheMemory, "Obtem/Persiste")
+        Rel(obterTipoAvaliacaoBimestralQueryHandler, cacheMemory, "Obtem/Persiste")
+        Rel(servicoUsuario, cacheMemory, "Obtem/Persiste")
+      
+       
+
+        
+}
+
+
+@enduml

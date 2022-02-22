@@ -1,0 +1,91 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <cloudinsight/rabbitmq.puml>
+!include <cloudinsight/memcached.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Api x Cache x Memory Get Async
+
+SHOW_PERSON_OUTLINE()
+
+
+System_Boundary(c2, "SME") {    
+
+        
+        ContainerDb(cacheMemory, "Cache", "Memory", $sprite="memcached")
+        
+    
+         
+         Component(cargoRepository, "ICargoRepository", "Interface", "Repositório de dados")
+         Component(turmaRepository, "ITurmaRepository", "Interface", "Repositório de dados")
+         Component(abrangenciaService, "IAbrangenciaService", "Interface", "Regras de negócio")
+         Component(alunoService, "IAlunoService", "Interface", "Regras de negócio")
+         Component(autenticacaoService, "IAutenticacaoService", "Interface", "Regras de negócio")
+         Component(autenticacaoSGPService, "IAutenticacaoSGPService", "Interface", "Regras de negócio")
+         Component(componenteCurricularService, "IComponenteCurricularService", "Interface", "Regras de negócio")
+         Component(disciplinaService, "IDisciplinaService", "Interface", "Regras de negócio")
+         Component(functionarioSGPService, "IFunctionarioSGPService", "Interface", "Regras de negócio")
+         Component(matriculaService, "IMatriculaService", "Interface", "Regras de negócio")
+         Component(perfilSGPService, "IPerfilSGPService", "Interface", "Regras de negócio")
+         Component(professorService, "IProfessorService", "Interface", "Regras de negócio")
+         Component(sincronizacaoInstitucionalService, "ISincronizacaoInstitucionalService", "Interface", "Regras de negócio")
+         Component(turmaService, "ITurmaService", "Interface", "Regras de negócio")
+         Component(usuarioEOLService, "IUsuarioEOLService", "Interface", "Regras de negócio")
+         Component(abrangenciaController, "AbrangenciaController", ".net core Api Controller", "Controller de Abragência")
+         Component(alunoController, "AlunoController", ".net core Api Controller", "Controller de Aluno")
+         Component(cargoController, "CargoController", ".net core Api Controller", "Controller de Cargo")
+         Component(diretoriaRegionalEducacaoController, "DiretoriaRegionalEducacaoController", ".net core Api Controller", "Controller de Diretoria Regional")
+         Component(disciplinaController, "DisciplinaController", ".net core Api Controller", "Controller de Disciplina")
+         Component(escolaController, "EscolaController", ".net core Api Controller", "Controller de Escola")
+         Component(funcionarioController, "FuncionarioController", ".net core Api Controller", "Controller de Funcionário")
+         Component(perfilController, "PerfilSGPController", ".net core Api Controller", "Controller de Perfil")
+         Component(professorController, "ProfessorController", ".net core Api Controller", "Controller de Professor")
+         Component(turmaController, "TurmaController", ".net core Api Controller", "Controller de Turma")
+         Component(startup, "Startup", ".net core configuration starter", "Start inicial da aplicação")
+            
+           
+        
+
+         
+        Rel(cargoRepository, cacheMemory, "Obtem/Persiste")
+        Rel(turmaRepository, cacheMemory, "Obtem/Persiste")
+        Rel(abrangenciaService, cacheMemory, "Obtem/Persiste (9 funções)")
+        Rel(alunoService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(autenticacaoService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(autenticacaoSGPService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(componenteCurricularService, cacheMemory, "Obtem/Persiste (18 funções)")
+        Rel(disciplinaService, cacheMemory, "Obtem/Persiste (3 funções)")
+        Rel(functionarioSGPService, cacheMemory, "Obtem/Persiste (11 funções)")
+        Rel(matriculaService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(perfilSGPService, cacheMemory, "Obtem/Persiste (3 funções)")
+        Rel(professorService, cacheMemory, "Obtem/Persiste (9 funções)")
+        Rel(sincronizacaoInstitucionalService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(turmaService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(usuarioEOLService, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(abrangenciaController, cacheMemory, "Obtem/Persiste")
+        Rel(alunoController, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(cargoController, cacheMemory, "Obtem/Persiste")
+        Rel(diretoriaRegionalEducacaoController, cacheMemory, "Obtem/Persiste (5 funções)")
+        Rel(disciplinaController, cacheMemory, "Obtem/Persiste")
+        Rel(escolaController, cacheMemory, "Obtem/Persiste (15 funções)")
+        Rel(funcionarioController, cacheMemory, "Obtem/Persiste (8 funções)")
+        Rel(perfilController, cacheMemory, "Obtem/Persiste (2 funções)")
+        Rel(professorController, cacheMemory, "Obtem/Persiste (3 funções)")
+        Rel(turmaController, cacheMemory, "Obtem/Persiste (4 funções)")
+        Rel(startup, cacheMemory, "Obtem/Persiste (2 funções)")
+        
+}
+
+
+@enduml
+
+
+
+
