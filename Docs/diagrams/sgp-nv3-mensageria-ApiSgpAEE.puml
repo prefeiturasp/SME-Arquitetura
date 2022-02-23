@@ -28,8 +28,8 @@ System_Boundary(c2, "SME") {
            
         }
 
-        Rel(salvarItineranciaUseCase, rabbitmq, "Inclui na fila(Notificacao Registro Itinerancia Inserido)")
-        Rel(alterarItineranciaUseCase, rabbitmq, "Inclui na fila(Rota Notificacao Registro Itinerancia Inserido)")
+        Rel(salvarItineranciaUseCase, rabbitmq, "Inclui na fila(Notificacao RegistroItineranciaInserido)")
+        Rel(alterarItineranciaUseCase, rabbitmq, "Inclui na fila(NotificacaoRegistroItineranciaInserido)")
         
 }
 

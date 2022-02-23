@@ -21,7 +21,7 @@ System_Boundary(c2, "SME") {
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
         
         
-         System_Boundary(sgp, "Worker SGP") {
+
                 
             Component(rotaInserirAulaRecorrencia, "IInserirAulaRecorrenteUseCase", "Interface", "Regras de negócio")
             Component(rotaAlterarAulaRecorrencia, "IAlterarAulaRecorrenteUseCase", "Interface", "Regras de negócio")
@@ -38,11 +38,7 @@ System_Boundary(c2, "SME") {
             Component(excluirPlanoAulaPorAulaIdUseCase, "IExcluirPlanoAulaPorAulaIdUseCase", "Interface", "Regras de negócio")
             
             
-            
-            
-           
-        }
-
+       
         Rel(rotaInserirAulaRecorrencia, rabbitmq, "Consome fila(Inserir Aula Recorrencia)")        
         Rel(rotaAlterarAulaRecorrencia, rabbitmq, "Consome fila(Alterar Aula Recorrencia)")        
         Rel(rotaExcluirAulaRecorrencia, rabbitmq, "Consome fila(Excluir Aula Recorrencia)")        
@@ -62,6 +58,15 @@ System_Boundary(c2, "SME") {
         Rel(notificacaoAulasPrevistrasUseCase, rabbitmq, "Consome fila(NotificacaoAulasPrevistas)")
         Rel(excluirNotificacoesPorAulaIdUseCase, rabbitmq, "Consome fila(NotificacoesDaAulaExcluir)")
         Rel(excluirPlanoAulaPorAulaIdUseCase, rabbitmq, "Consome fila(PlanoAulaDaAulaExcluir)")
+
+        Lay_D(rabbitmq, rotaInserirAulaRecorrencia)
+        Lay_D(rabbitmq, rotaAlterarAulaRecorrencia)
+        Lay_D(rabbitmq, rotaExcluirAulaRecorrencia)
+        Lay_D(rabbitmq, criarAulasInfantilAutomaticamenteUseCase)
+        Lay_D(rabbitmq, criarAulasInfantilUseCase)
+        Lay_D(rabbitmq, notificarExclusaoAulaComFrequenciaUseCase)
+        Lay_D(rabbitmq, carregarUesTurmasRegenciaAulaAutomaticaUseCase)
+        
      
 }
 

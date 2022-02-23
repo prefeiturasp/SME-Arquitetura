@@ -15,35 +15,36 @@ title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Ac
 SHOW_PERSON_OUTLINE()
 LAYOUT_TOP_DOWN()
 
-System_Boundary(c2, "SME") {    
+System_Boundary(c2, "SME") {
 
-        
+
+
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
-        
-        
-         System_Boundary(sgp, "Worker SGP") {
-                
-            Component(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase", "Interface", "Regras de negócio")
-            Component(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase", "Interface", "Regras de negócio")
-            Component(consolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase", "Interface", "Regras de negócio")
-            Component(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, "ICarregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase", "Interface", "Regras de negócio")
-            Component(syncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, "ISyncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase", "Interface", "Regras de negócio")
-            
-            
-           
-        }
 
-        Rel(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAluno)")        
-        Rel(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, rabbitmq, "Inclui na fila(ConsolidarAcompanhamentoAprendizagemAlunoPorUE)")        
-        Rel(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAlunoPorUE)")        
+
+        Component(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase", "Interface", "Regras de negócio")
+        Component(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase", "Interface", "Regras de negócio")
+        Component(consolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase, "IConsolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase", "Interface", "Regras de negócio")
+        Component(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, "ICarregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase", "Interface", "Regras de negócio")
+        Component(syncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, "ISyncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase", "Interface", "Regras de negócio")
+
+
+
+
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAluno)")
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase, rabbitmq, "Inclui na fila(ConsolidarAcompanhamentoAprendizagemAlunoPorUE)")
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAlunoPorUE)")
         Rel(consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase, rabbitmq, "Inclui na fila(ConsolidarAcompanhamentoAprendizagemAlunoTratar)")
-        Rel(consolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAlunoTratar)")        
-        Rel(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Consome fila(AjusteImagesAcompanhamentoAprendizagemAlunoCarregar)")        
+        Rel(consolidacaoAcompanhamentoAprendizagemAlunosTratarUseCase, rabbitmq, "Consome fila(ConsolidarAcompanhamentoAprendizagemAlunoTratar)")
+        Rel(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Consome fila(AjusteImagesAcompanhamentoAprendizagemAlunoCarregar)")
         Rel(carregarAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Inclui na fila(AjusteImagesAcompanhamentoAprendizagemAlunoCarregar, AjusteImagesAcompanhamentoAprendizagemAlunoSync)")
-        Rel(syncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Consome fila(AjusteImagesAcompanhamentoAprendizagemAlunoSync)")        
-     
+        Rel(syncAjusteImagensAcompanhamentoAprendizagemAlunoUseCase, rabbitmq, "Consome fila(AjusteImagesAcompanhamentoAprendizagemAlunoSync)")
 
+        Lay_D(rabbitmq, consolidacaoAcompanhamentoAprendizagemAlunosSyncUseCase)        
+        Lay_D(rabbitmq, consolidacaoAcompanhamentoAprendizagemAlunosPorUEUseCase)
         
+
+
 }
 
 

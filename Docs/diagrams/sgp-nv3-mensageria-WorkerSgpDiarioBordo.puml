@@ -15,21 +15,20 @@ title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Di
 SHOW_PERSON_OUTLINE()
 LAYOUT_TOP_DOWN()
 
-System_Boundary(c2, "SME") {    
+System_Boundary(c2, "SME") {
 
-        
+
+
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
-        
-        
-         System_Boundary(sgp, "Worker SGP") {
-                
-            Component(notificarDiarioBordoObservacaoUseCase, "INotificarDiarioBordoObservacaoUseCase", "Interface", "Regras de negócio")
-            Component(alterarNotificacaoObservacaoDiarioBordoUseCase, "IAlterarNotificacaoObservacaoDiarioBordoUseCase", "Interface", "Regras de negócio")
-            Component(excluirNotificacaoDiarioBordoUseCase, "IExcluirNotificacaoDiarioBordoUseCase", "Interface", "Regras de negócio")
-            Component(consolidarDiariosBordoCarregarUseCase, "IConsolidarDiariosBordoCarregarUseCase", "Interface", "Regras de negócio")
-            Component(consolidarDiariosBordoPorUeTratarUseCase, "IConsolidarDiariosBordoPorUeTratarUseCase", "Interface", "Regras de negócio")
-           Component(excluirDiarioBordoPorAulaIdUseCase, "IExcluirDiarioBordoPorAulaIdUseCase", "Interface", "Regras de negócio")
-        }
+
+
+        Component(notificarDiarioBordoObservacaoUseCase, "INotificarDiarioBordoObservacaoUseCase", "Interface", "Regras de negócio")
+        Component(alterarNotificacaoObservacaoDiarioBordoUseCase, "IAlterarNotificacaoObservacaoDiarioBordoUseCase", "Interface", "Regras de negócio")
+        Component(excluirNotificacaoDiarioBordoUseCase, "IExcluirNotificacaoDiarioBordoUseCase", "Interface", "Regras de negócio")
+        Component(consolidarDiariosBordoCarregarUseCase, "IConsolidarDiariosBordoCarregarUseCase", "Interface", "Regras de negócio")
+        Component(consolidarDiariosBordoPorUeTratarUseCase, "IConsolidarDiariosBordoPorUeTratarUseCase", "Interface", "Regras de negócio")
+        Component(excluirDiarioBordoPorAulaIdUseCase, "IExcluirDiarioBordoPorAulaIdUseCase", "Interface", "Regras de negócio")
+
 
         Rel(notificarDiarioBordoObservacaoUseCase, rabbitmq, "Consome fila(notificacao Nova Observacao Diario Bordo)")
         Rel(alterarNotificacaoObservacaoDiarioBordoUseCase, rabbitmq, "Consome fila(notificacao Alterar Observacao Diario Bordo)")
@@ -39,10 +38,12 @@ System_Boundary(c2, "SME") {
         Rel(consolidarDiariosBordoPorUeTratarUseCase, rabbitmq, "Publica na fila(ConsolidarDiariosBordoPorUeTratar)")
         Rel(excluirDiarioBordoPorAulaIdUseCase, rabbitmq, "Consome fila(DiarioBordoDaAulaExcluir)")
         Rel(excluirDiarioBordoPorAulaIdUseCase, rabbitmq, "Publica na fila(RotaExcluirNotificacaoDiarioBordo)")
-        
-       
 
-        
+        Lay_D(rabbitmq, notificarDiarioBordoObservacaoUseCase)
+        Lay_D(rabbitmq, alterarNotificacaoObservacaoDiarioBordoUseCase)
+        Lay_D(rabbitmq, excluirNotificacaoDiarioBordoUseCase)
+
+
 }
 
 

@@ -27,9 +27,6 @@ System_Boundary(c2, "SME") {
             Component(excluirNotificacaoDevolutivaUseCase, "IExcluirNotificacaoDevolutivaUseCase", "Interface", "Regras de negócio")
             Component(consolidarDevolutivasPorTurmaInfantilUseCase, "IConsolidarDevolutivasPorTurmaInfantilUseCase", "Interface", "Regras de negócio")
             Component(consolidarDevolutivasPorTurmaUseCase, "IConsolidarDevolutivasPorTurmaUseCase", "Interface", "Regras de negócio")
-            
-         
-            
            
         }
 

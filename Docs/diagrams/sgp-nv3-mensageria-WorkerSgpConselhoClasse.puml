@@ -10,7 +10,7 @@
 !includeurl ICONURL/devicons2/dotnetcore.puml
 
 
-title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Sincronizações
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Conselho Classe
 
 SHOW_PERSON_OUTLINE()
 LAYOUT_TOP_DOWN()
@@ -26,8 +26,6 @@ System_Boundary(c2, "SME") {
             Component(atualizarSituacaoConselhoClasseUseCase, "IAtualizarSituacaoConselhoClasseUseCase", "Interface", "Regras de negócio")
             Component(executarConsolidacaoTurmaConselhoClasseUseCase, "IExecutarConsolidacaoTurmaConselhoClasseUseCase", "Interface", "Regras de negócio")
             Component(executarConsolidacaoTurmaConselhoClasseAlunoUseCase, "IExecutarConsolidacaoTurmaConselhoClasseAlunoUseCase", "Interface", "Regras de negócio")
-            
-            
            
         }
 
