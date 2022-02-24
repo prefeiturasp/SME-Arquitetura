@@ -10,51 +10,46 @@
 !includeurl ICONURL/devicons2/dotnetcore.puml
 
 
-title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Frequência
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Frequência - Consolidação
 
 SHOW_PERSON_OUTLINE()
 
-System_Boundary(c2, "SME") {    
 
-        
-        ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
-        
-        
-         System_Boundary(sgp, "Worker SGP") {
-                
-           
-            Component(consolidacaoDashBoardFrequenciaPorDataETipoUseCase, "IConsolidacaoDashBoardFrequenciaPorDataETipoUseCase", "Interface", "Regras de negócio")            
-            Component(executaConsolidacaoDiariaDashBoardFrequenciaUseCase, "IExecutaConsolidacaoDiariaDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")            
-            Component(executaConsolidacaoSemanalDashBoardFrequenciaUseCase, "IExecutaConsolidacaoSemanalDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")            
-            Component(executaConsolidacaoMensalDashBoardFrequenciaUseCase, "IExecutaConsolidacaoMensalDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")            
-            Component(executarNotificacaoRegistroFrequenciaUseCase, "IExecutarNotificacaoRegistroFrequenciaUseCase", "Interface", "Regras de negócio")            
-            Component(executarNotificacaoAlunosFaltososBimestreUseCase, "IExecutarNotificacaoAlunosFaltososBimestreUseCase", "Interface", "Regras de negócio")            
-            Component(consolidarFrequenciaTurmasUseCase, "IConsolidarFrequenciaTurmasUseCase", "Interface", "Regras de negócio")
-            Component(consolidarFrequenciaTurmasPorAnoUseCase, "IConsolidarFrequenciaTurmasPorAnoUseCase", "Interface", "Regras de negócio")
-            Component(consolidarFrequenciaPorTurmaUseCase, "IConsolidarFrequenciaPorTurmaUseCase", "Interface", "Regras de negócio")
-          
-            
-            
-           
-        }
-   
-        Rel(consolidacaoDashBoardFrequenciaPorDataETipoUseCase, rabbitmq, "Consome fila(ConsolidacaoDashBoardFrequencia)")
-        Rel(executaConsolidacaoDiariaDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoDashBoardFrequencia)")
-        Rel(executaConsolidacaoSemanalDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoSemanalDashBoardFrequencia)")
-        Rel(executaConsolidacaoMensalDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoMensalDashBoardFrequencia)")
-        Rel(executarNotificacaoRegistroFrequenciaUseCase, rabbitmq, "Consome fila(NotifificarRegistroFrequencia)")
-        Rel(executarNotificacaoAlunosFaltososBimestreUseCase, rabbitmq, "Consome fila(NotificarAlunosFaltososBimestre)")
-        Rel(consolidarFrequenciaTurmasUseCase, rabbitmq, "Consome fila(ConsolidacaoFrequenciasTurmasCarregar)")
-        Rel(consolidarFrequenciaTurmasUseCase, rabbitmq, "Inclui na fila(ConsolidarFrequenciasTurmasNoAno)")
-        Rel(consolidarFrequenciaTurmasPorAnoUseCase, rabbitmq, "Consome fila(ConsolidarFrequenciasTurmasNoAno)")
-        Rel(consolidarFrequenciaTurmasPorAnoUseCase, rabbitmq, "Inclui na fila(ConsolidarFrequenciasPorTurma)")
-        Rel(consolidarFrequenciaPorTurmaUseCase, rabbitmq, "Consome fila(ConsolidarFrequenciasPorTurma)")
-       
-        
-     
+ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
 
-        
-}
+
+
+
+Component(consolidacaoDashBoardFrequenciaPorDataETipoUseCase, "IConsolidacaoDashBoardFrequenciaPorDataETipoUseCase", "Interface", "Regras de negócio")
+Component(executaConsolidacaoDiariaDashBoardFrequenciaUseCase, "IExecutaConsolidacaoDiariaDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")
+Component(executaConsolidacaoSemanalDashBoardFrequenciaUseCase, "IExecutaConsolidacaoSemanalDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")
+Component(executaConsolidacaoMensalDashBoardFrequenciaUseCase, "IExecutaConsolidacaoMensalDashBoardFrequenciaUseCase", "Interface", "Regras de negócio")
+Component(executarNotificacaoRegistroFrequenciaUseCase, "IExecutarNotificacaoRegistroFrequenciaUseCase", "Interface", "Regras de negócio")
+Component(executarNotificacaoAlunosFaltososBimestreUseCase, "IExecutarNotificacaoAlunosFaltososBimestreUseCase", "Interface", "Regras de negócio")
+Component(consolidarFrequenciaTurmasUseCase, "IConsolidarFrequenciaTurmasUseCase", "Interface", "Regras de negócio")
+Component(consolidarFrequenciaTurmasPorAnoUseCase, "IConsolidarFrequenciaTurmasPorAnoUseCase", "Interface", "Regras de negócio")
+Component(consolidarFrequenciaPorTurmaUseCase, "IConsolidarFrequenciaPorTurmaUseCase", "Interface", "Regras de negócio")
+
+
+
+Rel(consolidacaoDashBoardFrequenciaPorDataETipoUseCase, rabbitmq, "Consome fila(ConsolidacaoDashBoardFrequencia)")
+Rel(executaConsolidacaoDiariaDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoDashBoardFrequencia)")
+Rel(executaConsolidacaoSemanalDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoSemanalDashBoardFrequencia)")
+Rel(executaConsolidacaoMensalDashBoardFrequenciaUseCase, rabbitmq, "Consome fila(ConsolidacaoMensalDashBoardFrequencia)")
+Rel(executarNotificacaoRegistroFrequenciaUseCase, rabbitmq, "Consome fila(NotifificarRegistroFrequencia)")
+Rel(executarNotificacaoAlunosFaltososBimestreUseCase, rabbitmq, "Consome fila(NotificarAlunosFaltososBimestre)")
+Rel(consolidarFrequenciaTurmasUseCase, rabbitmq, "Consome fila(ConsolidacaoFrequenciasTurmasCarregar)")
+Rel(consolidarFrequenciaTurmasUseCase, rabbitmq, "Inclui na fila(ConsolidarFrequenciasTurmasNoAno)")
+Rel(consolidarFrequenciaTurmasPorAnoUseCase, rabbitmq, "Consome fila(ConsolidarFrequenciasTurmasNoAno)")
+Rel(consolidarFrequenciaTurmasPorAnoUseCase, rabbitmq, "Inclui na fila(ConsolidarFrequenciasPorTurma)")
+Rel(consolidarFrequenciaPorTurmaUseCase, rabbitmq, "Consome fila(ConsolidarFrequenciasPorTurma)")
+
+Lay_D(rabbitmq, consolidarFrequenciaPorTurmaUseCase)
+Lay_D(rabbitmq, consolidarFrequenciaTurmasPorAnoUseCase)
+Lay_D(rabbitmq, consolidarFrequenciaTurmasUseCase)
+Lay_D(rabbitmq, executarNotificacaoAlunosFaltososBimestreUseCase)
+
+
 
 
 @enduml

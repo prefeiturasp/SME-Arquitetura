@@ -11,32 +11,23 @@
 !includeurl ICONURL/devicons2/dotnetcore.puml
 
 
-title SGP - Sistema de Gestão Pedagógica - Nível 3 - EOL x Cache x Redis Async
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Api x Cache x Redis
 
 SHOW_PERSON_OUTLINE()
 
 
-System_Boundary(c2, "SME") {    
+System_Boundary(c2, "SME") {
 
+        ContainerDb(redis, "Cache", "Redis", $sprite="redis")
+
+
+        Component(professorService, "IProfessorService", "Interface", "Regras de negócio")
         
-        ContainerDb(cacheMemory, "Cache", "Redis", $sprite="redis")
+        Rel(professorService, redis, "Obtem/Persiste")
         
-    
-         
-         Component(professorService, "IProfessorService", "Interface", "Regras de negócio")
-        
-            
-           
         
 
-         
-        Rel(professorService, cacheMemory, "Obtem/Persiste")
-     
 }
 
 
 @enduml
-
-
-
-

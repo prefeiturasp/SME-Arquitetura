@@ -16,27 +16,21 @@ title SGP - Sistema de Gestão Pedagógica - Nível 3 - Api x Cache x Memory Get
 SHOW_PERSON_OUTLINE()
 
 
-System_Boundary(c2, "SME") {    
+System_Boundary(c2, "SME") {
 
-        
         ContainerDb(cacheMemory, "Cache", "Memory", $sprite="memcached")
-        
-    
-         
-         Component(consultasDisciplina, "IConsultasDisciplina", "Interface", "Regras de negócio")
-         Component(consultasObjetivoAprendizagem, "IConsultasObjetivoAprendizagem", "Interface", "Regras de negócio")
-         Component(obterComponentesCurricularesDoProfessorCJNaTurmaQuery, "ObterComponentesCurricularesDoProfessorCJNaTurmaQueryHandler", "Mediator Handler", "Lógica para obter dados")
-         Component(obterComponentesCurricularesDoProfessorNaTurmaQuery, "ObterComponentesCurricularesDoProfessorNaTurmaQueryHandler", "Mediator Handler", "Lógica para obter dados")
-         Component(obterMotivosAusenciaQueryHandler, "ObterMotivosAusenciaQueryHandlerHandler", "Mediator Handler", "Lógica para obter dados")
-         Component(obterFimPeriodoRecorrenciaQueryHandler, "ObterMotivosAusenciaQueryHandlerHandler", "Mediator Handler", "Lógica para obter dados")
-         Component(obterTipoAvaliacaoBimestralQueryHandler, "ObterTipoAvaliacaoBimestralQueryHandler", "Mediator Handler", "Lógica para obter dados")
-         Component(servicoUsuario, "IServicoUsuario", "Interface", "Regras de negócio")
-         
-            
-           
-        
 
-         
+
+        Component(consultasDisciplina, "IConsultasDisciplina", "Interface", "Regras de negócio")
+        Component(consultasObjetivoAprendizagem, "IConsultasObjetivoAprendizagem", "Interface", "Regras de negócio")
+        Component(obterComponentesCurricularesDoProfessorCJNaTurmaQuery, "ObterComponentesCurricularesDoProfessorCJNaTurmaQueryHandler", "Mediator Handler", "Lógica para obter dados")
+        Component(obterComponentesCurricularesDoProfessorNaTurmaQuery, "ObterComponentesCurricularesDoProfessorNaTurmaQueryHandler", "Mediator Handler", "Lógica para obter dados")
+        Component(obterMotivosAusenciaQueryHandler, "ObterMotivosAusenciaQueryHandlerHandler", "Mediator Handler", "Lógica para obter dados")
+        Component(obterFimPeriodoRecorrenciaQueryHandler, "ObterMotivosAusenciaQueryHandlerHandler", "Mediator Handler", "Lógica para obter dados")
+        Component(obterTipoAvaliacaoBimestralQueryHandler, "ObterTipoAvaliacaoBimestralQueryHandler", "Mediator Handler", "Lógica para obter dados")
+        Component(servicoUsuario, "IServicoUsuario", "Interface", "Regras de negócio")
+
+
         Rel(consultasDisciplina, cacheMemory, "Obtem/Persiste")
         Rel(consultasObjetivoAprendizagem, cacheMemory, "Obtem/Persiste")
         Rel(obterComponentesCurricularesDoProfessorCJNaTurmaQuery, cacheMemory, "Obtem/Persiste")
@@ -45,10 +39,12 @@ System_Boundary(c2, "SME") {
         Rel(obterFimPeriodoRecorrenciaQueryHandler, cacheMemory, "Obtem/Persiste")
         Rel(obterTipoAvaliacaoBimestralQueryHandler, cacheMemory, "Obtem/Persiste")
         Rel(servicoUsuario, cacheMemory, "Obtem/Persiste")
-      
-       
-
         
+        Lay_D(cacheMemory, servicoUsuario)
+        Lay_D(cacheMemory, obterTipoAvaliacaoBimestralQueryHandler)
+        Lay_D(cacheMemory, obterFimPeriodoRecorrenciaQueryHandler)
+        Lay_D(cacheMemory, obterMotivosAusenciaQueryHandler)
+
 }
 
 

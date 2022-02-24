@@ -18,10 +18,7 @@ SHOW_PERSON_OUTLINE()
 
 System_Boundary(c2, "SME") {
 
-
-
         ContainerDb(cacheMemory, "Cache", "Memory", $sprite="memcached")
-
 
 
         Component(cargoRepository, "ICargoRepository", "Interface", "Repositório de dados")
@@ -38,22 +35,7 @@ System_Boundary(c2, "SME") {
         Component(professorService, "IProfessorService", "Interface", "Regras de negócio")
         Component(sincronizacaoInstitucionalService, "ISincronizacaoInstitucionalService", "Interface", "Regras de negócio")
         Component(turmaService, "ITurmaService", "Interface", "Regras de negócio")
-        Component(usuarioEOLService, "IUsuarioEOLService", "Interface", "Regras de negócio")
-        Component(abrangenciaController, "AbrangenciaController", ".net core Api Controller", "Controller de Abragência")
-        Component(alunoController, "AlunoController", ".net core Api Controller", "Controller de Aluno")
-        Component(cargoController, "CargoController", ".net core Api Controller", "Controller de Cargo")
-        Component(diretoriaRegionalEducacaoController, "DiretoriaRegionalEducacaoController", ".net core Api Controller", "Controller de Diretoria Regional")
-        Component(disciplinaController, "DisciplinaController", ".net core Api Controller", "Controller de Disciplina")
-        Component(escolaController, "EscolaController", ".net core Api Controller", "Controller de Escola")
-        Component(funcionarioController, "FuncionarioController", ".net core Api Controller", "Controller de Funcionário")
-        Component(perfilController, "PerfilSGPController", ".net core Api Controller", "Controller de Perfil")
-        Component(professorController, "ProfessorController", ".net core Api Controller", "Controller de Professor")
-        Component(turmaController, "TurmaController", ".net core Api Controller", "Controller de Turma")
-        Component(startup, "Startup", ".net core configuration starter", "Start inicial da aplicação")
-
-
-
-
+        
 
         Rel(cargoRepository, cacheMemory, "Obtem/Persiste")
         Rel(turmaRepository, cacheMemory, "Obtem/Persiste")
@@ -71,25 +53,7 @@ System_Boundary(c2, "SME") {
         Rel(sincronizacaoInstitucionalService, cacheMemory, "Obtem/Persiste (2 funções)")
         Rel(turmaService, cacheMemory, "Obtem/Persiste (2 funções)")
 
-        Rel(usuarioEOLService, cacheMemory, "Obtem/Persiste (2 funções)")
-        Rel(abrangenciaController, cacheMemory, "Obtem/Persiste")
-        Rel(alunoController, cacheMemory, "Obtem/Persiste (2 funções)")
-        Rel(cargoController, cacheMemory, "Obtem/Persiste")
-        Rel(diretoriaRegionalEducacaoController, cacheMemory, "Obtem/Persiste (5 funções)")
-        Rel(disciplinaController, cacheMemory, "Obtem/Persiste")
-        Rel(escolaController, cacheMemory, "Obtem/Persiste (15 funções)")
-        Rel(funcionarioController, cacheMemory, "Obtem/Persiste (8 funções)")
-        Rel(perfilController, cacheMemory, "Obtem/Persiste (2 funções)")
-        Rel(professorController, cacheMemory, "Obtem/Persiste (3 funções)")
-        Rel(turmaController, cacheMemory, "Obtem/Persiste (4 funções)")
-        Rel(startup, cacheMemory, "Obtem/Persiste (2 funções)")
-
-        Lay_D(cacheMemory, cargoRepository)
-        Lay_D(cacheMemory, turmaRepository)
-        Lay_D(cacheMemory, abrangenciaService)
-        Lay_D(cacheMemory, alunoService)
-        Lay_D(cacheMemory, autenticacaoService)
-        Lay_D(cacheMemory, componenteCurricularService)
+       
         Lay_D(cacheMemory, disciplinaService)
         Lay_D(cacheMemory, functionarioSGPService)
         Lay_D(cacheMemory, matriculaService)

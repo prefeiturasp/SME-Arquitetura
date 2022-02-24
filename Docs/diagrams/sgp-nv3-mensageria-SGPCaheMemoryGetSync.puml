@@ -21,8 +21,6 @@ System_Boundary(c2, "SME") {
         
         ContainerDb(cacheMemory, "Cache", "Memory", $sprite="memcached")
         
-        
-         System_Boundary(sgp, "API SGP") {
                 
          Component(professorController, "ProfessorController", ".net core Api Controller", "Controller de professor")
          Component(servicoEol, "IServicoEol", "Interface", "Regras de negócio")
@@ -30,10 +28,7 @@ System_Boundary(c2, "SME") {
          Component(oterValorParametroSistemaTipoEAnoQueryHandler, "ObterValorParametroSistemaTipoEAnoQueryHandler", "Mediator Handler", "Lógica para obter dados")
          Component(ObterUsuarioLogadoQueryHandler, "ObterUsuarioLogadoQueryHandler", "Mediator Handler", "Lógica para obter dados")
          Component(consultasDisciplina, "IConsultasDisciplina", "Interface", "Regras de negócio")
-         
-            
-           
-        }
+        
 
         Rel(professorController, cacheMemory, "Obtem/Persiste")        
         Rel(servicoEol, cacheMemory, "Obtem/Persiste")
@@ -42,14 +37,9 @@ System_Boundary(c2, "SME") {
         Rel(ObterUsuarioLogadoQueryHandler, cacheMemory, "Obtem/Persiste")
         Rel(consultasDisciplina, cacheMemory, "Obtem/Persiste")
 
-
-        ' Rel(professorController, cacheMemory, "Obtem/Persiste (Disciplinas-Agrupadas-{codigoTurma}-{login}--{perfilAtual})")
-        ' Rel(professorController, cacheMemory, "Obtem/Persiste (Disciplinas-{codigoTurma})")
-        ' Rel(professorController, cacheMemory, "Obtem/Persiste (Turmas-Professor-{rfProfessor}-ano-{anoLetivo}-escolal-{codigoEscola})")
-        ' Rel(servicoEol, cacheMemory, "Obtem/Persiste (alunos-turma:{turmaId})")
-        ' Rel(obterAlunosPorTurmaQuery, cacheMemory, "Obtem/Persiste (alunos-turma:{request.TurmaCodigo}/considera-inativos:{request.ConsideraInativos})")
-        ' Rel(oterValorParametroSistemaTipoEAnoQueryHandler, cacheMemory, "Obtem/Persiste (parametros-sistema-{request.Ano})")
-       
+        Lay_D(cacheMemory, consultasDisciplina)
+        Lay_D(cacheMemory, ObterUsuarioLogadoQueryHandler)
+        Lay_D(cacheMemory, oterValorParametroSistemaTipoEAnoQueryHandler)
 
         
 }

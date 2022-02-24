@@ -21,9 +21,6 @@ System_Boundary(c2, "SME") {
 
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
 
-
-
-
         Component(encerrarPlanosAEEEstudantesInativosUseCase, "IEncerrarPlanosAEEEstudantesInativosUseCase", "Interface", "Regras de negócio")
         Component(notificarUsuarioUseCase, "INotificarUsuarioUseCase", "Interface", "Regras de negócio")
         Component(salvarNotificacaoCartaIntencoesObservacaoUseCase, "ISalvarNotificacaoCartaIntencoesObservacaoUseCase", "Interface", "Regras de negócio")
@@ -38,21 +35,7 @@ System_Boundary(c2, "SME") {
         Component(consolidacaoMediaRegistrosIndividuaisTurmaUseCase, "IConsolidacaoMediaRegistrosIndividuaisTurmaUseCase", "Interface", "Regras de negócio")
         Component(consolidacaoMediaRegistrosIndividuaisUseCase, "IConsolidacaoMediaRegistrosIndividuaisUseCase", "Interface", "Regras de negócio")
         Component(consolidarRegistrosPedagogicosUseCase, "IConsolidarRegistrosPedagogicosUseCase", "Interface", "Regras de negócio")
-        Component(rotasAgendamentoTratarUseCase, "IRotasAgendamentoTratarUseCase", "Interface", "Regras de negócio")
-        Component(excluirWorkflowAprovacaoPorIdUseCase, "IExcluirWorkflowAprovacaoPorIdUseCase", "Interface", "Regras de negócio")
-        Component(executarTipoCalendario, "IExecutarTipoCalendario", "Interface", "Regras de negócio")
-        Component(executarGravarRecorrencia, "IExecutarGravarRecorrencia", "Interface", "Regras de negócio")
-        Component(alterarRecorrenciaEventos, "IAlterarRecorrenciaEventos", "Interface", "Regras de negócio")
-        Component(executarSincronizacaoObjetivosComJuremaUseCase, "IExecutarSincronizacaoObjetivosComJuremaUseCase", "Interface", "Regras de negócio")
-        Component(executarTratamentoNotificacoesNiveisCargosUseCase, "IExecutarTratamentoNotificacoesNiveisCargosUseCase", "Interface", "Regras de negócio")
-        Component(executarSincronismoComponentesCurricularesUseCase, "IExecutarSincronismoComponentesCurricularesUseCase", "Interface", "Regras de negócio")
-        Component(executaSincronismoComponentesCurricularesEolUseCase, "IExecutaSincronismoComponentesCurricularesEolUseCase", "Interface", "Regras de negócio")
-        Component(executarSyncSerapEstudantesProvasUseCase, "IExecutarSyncSerapEstudantesProvasUseCase", "Interface", "Regras de negócio")
-        Component(trataNotificacoesNiveisCargosUseCase, "ITrataNotificacoesNiveisCargosUseCase", "Interface", "Regras de negócio")
-
-
-
-
+       
         Rel(encerrarPlanosAEEEstudantesInativosUseCase, rabbitmq, "Consome fila(plano aee encerrar inativos)")
         Rel(notificarUsuarioUseCase, rabbitmq, "Consome fila(Notificacao Usuario)")
         Rel(salvarNotificacaoCartaIntencoesObservacaoUseCase, rabbitmq, "Consome fila(nova Notificacao Observacao Carta Intencoes)")
@@ -70,19 +53,6 @@ System_Boundary(c2, "SME") {
         Rel(consolidacaoMediaRegistrosIndividuaisTurmaUseCase, rabbitmq, "Inclui na fila (ConsolidarMediaRegistrosIndividuais)")
         Rel(consolidacaoMediaRegistrosIndividuaisUseCase, rabbitmq, "Consome fila(ConsolidarMediaRegistrosIndividuais)")
         Rel(consolidarRegistrosPedagogicosUseCase, rabbitmq, "Consome fila(ConsolidarRegistrosPedagogicos)")
-        Rel(rotasAgendamentoTratarUseCase, rabbitmq, "Consome fila(AgendamentoTratar)")
-        Rel(rotasAgendamentoTratarUseCase, rabbitmq, "Inclui nas filas (Filas agendadas*)")
-        Rel(excluirWorkflowAprovacaoPorIdUseCase, rabbitmq, "Consome fila(WorkflowAprovacaoExcluir)")
-        Rel(executarTipoCalendario, rabbitmq, "Consome fila(ExecutarTipoCalendario)")
-        Rel(executarGravarRecorrencia, rabbitmq, "Consome fila(ExecutarGravarRecorrencia)")
-        Rel(alterarRecorrenciaEventos, rabbitmq, "Consome fila(AlterarRecorrenciaEventos)")
-        Rel(executarSincronizacaoObjetivosComJuremaUseCase, rabbitmq, "Consome fila(SincronizarObjetivosComJurema)")
-        Rel(executarTratamentoNotificacoesNiveisCargosUseCase, rabbitmq, "Consome fila(NotificacoesNiveisCargos)")
-        Rel(executarSincronismoComponentesCurricularesUseCase, rabbitmq, "Consome fila(SincronizarComponentesCurriculares)")
-        Rel(executaSincronismoComponentesCurricularesEolUseCase, rabbitmq, "Consome fila(SincronizarComponentesCurricularesEol)")
-        Rel(executaSincronismoComponentesCurricularesEolUseCase, rabbitmq, "Inclui na fila (SincronizaComponetesCurricularesEol)")
-        Rel(executarSyncSerapEstudantesProvasUseCase, rabbitmq, "Consome fila(SyncSerapEstudantesProvas)")
-        Rel(trataNotificacoesNiveisCargosUseCase, rabbitmq, "Consome fila(TratarNotificacoesNiveisCargos)")
 
         Lay_D(rabbitmq, encerrarPlanosAEEEstudantesInativosUseCase)
         Lay_D(rabbitmq, notificarUsuarioUseCase)
@@ -91,12 +61,6 @@ System_Boundary(c2, "SME") {
         Lay_D(rabbitmq, notificacaoReuniaoPedagogicaUseCase)
         Lay_D(rabbitmq, trataNotificacoesNiveisCargosUseCase)
         Lay_D(rabbitmq, notificacaoSalvarItineranciaUseCase)
-        Lay_D(rabbitmq, carregarDresConsolidacaoMatriculaUseCase)
-        Lay_D(rabbitmq, consolidarRegistrosPedagogicosPorUeTratarUseCase)
-        Lay_D(rabbitmq, rabbitDeadletterSgpSyncUseCase)
-        Lay_D(rabbitmq, rabbitDeadletterSgpTratarUseCase)
-        Lay_D(rabbitmq, consolidacaoMediaRegistrosIndividuaisTurmaUseCase)
-
 
 }
 

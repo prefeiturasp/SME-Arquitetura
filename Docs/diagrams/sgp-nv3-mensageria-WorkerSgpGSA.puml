@@ -20,20 +20,12 @@ System_Boundary(c2, "SME") {
         
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
         
-        
-         System_Boundary(sgp, "Worker SGP") {
-                
+
             Component(importarAvisoDoMuralGsaUseCase, "IImportarAvisoDoMuralGsaUseCase", "Interface", "Regras de negócio")
             Component(importarAtividadesGsaUseCase, "IImportarAtividadesGsaUseCase", "Interface", "Regras de negócio")
             Component(importarNotaAtividadeAvaliativaGsaUseCase, "IImportarNotaAtividadeAvaliativaGsaUseCase", "Interface", "Regras de negócio")
             Component(executarSyncGeralGoogleClassroomUseCase, "IExecutarSyncGeralGoogleClassroomUseCase", "Interface", "Regras de negócio")
             Component(executaSyncGsaGoogleClassroomUseCase, "IExecutaSyncGsaGoogleClassroomUseCase", "Interface", "Regras de negócio")
-         
-            
-            
-            
-           
-        }
 
         Rel(importarAvisoDoMuralGsaUseCase, rabbitmq, "Consome fila(MuralAvisosSync)")        
         Rel(importarAvisoDoMuralGsaUseCase, rabbitmq, "Publica na fila(MuralAvisosSync)")
@@ -43,6 +35,9 @@ System_Boundary(c2, "SME") {
         Rel(importarNotaAtividadeAvaliativaGsaUseCase, rabbitmq, "Publica na fila(RotaNotaAtividadesSync)")
         Rel(executarSyncGeralGoogleClassroomUseCase, rabbitmq, "Consome fila(SyncGeralGoogleClassroom)")
         Rel(executaSyncGsaGoogleClassroomUseCase, rabbitmq, "Consome fila(SyncGsaGoogleClassroom)")
+
+        Lay_D(rabbitmq, executaSyncGsaGoogleClassroomUseCase)
+        Lay_D(rabbitmq, executarSyncGeralGoogleClassroomUseCase)
         
 }
 

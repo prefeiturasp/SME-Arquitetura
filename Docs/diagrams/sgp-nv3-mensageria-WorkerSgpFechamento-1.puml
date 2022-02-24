@@ -1,0 +1,59 @@
+@startuml
+!define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <cloudinsight/rabbitmq.puml>
+!includeurl ICONURL/common.puml
+!includeurl FONTAWESOME/users.puml
+!includeurl ICONURL/devicons2/react_original.puml
+!includeurl ICONURL/devicons2/dotnetcore.puml
+
+
+title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Fechamento
+
+SHOW_PERSON_OUTLINE()
+LAYOUT_TOP_DOWN()
+
+System_Boundary(c2, "SME") {
+
+    ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
+
+    Component(notificacaoAndamentoFechamentoUseCase, "INotificacaoAndamentoFechamentoUseCase", "Interface", "Regras de negócio")
+    Component(notificacaoUeFechamentosInsuficientesUseCase, "INotificacaoUeFechamentosInsuficientesUseCase", "Interface", "Regras de negócio")
+    Component(notificacaoInicioFimPeriodoFechamentoUseCase, "INotificacaoInicioFimPeriodoFechamentoUseCase", "Interface", "Regras de negócio")
+    Component(notificacaoInicioPeriodoFechamentoUEUseCase, "INotificacaoInicioPeriodoFechamentoUEUseCase", "Interface", "Regras de negócio")
+    Component(notificacaoFimPeriodoFechamentoUEUseCase, "INotificacaoFimPeriodoFechamentoUEUseCase", "Interface", "Regras de negócio")
+    Component(executarConsolidacaoTurmaGeralUseCase, "IExecutarConsolidacaoTurmaGeralUseCase", "Interface", "Regras de negócio")
+    Component(executarConsolidacaoTurmaUseCase, "IExecutarConsolidacaoTurmaUseCase", "Interface", "Regras de negócio")
+    Component(executarConsolidacaoTurmaFechamentoUseCase, "IExecutarConsolidacaoTurmaFechamentoUseCase", "Interface", "Regras de negócio")
+    Component(executarConsolidacaoTurmaFechamentoComponenteUseCase, "IExecutarConsolidacaoTurmaFechamentoComponenteUseCase", "Interface", "Regras de negócio")
+    Component(notificarFechamentoReaberturaUseCase, "INotificarFechamentoReaberturaUseCase", "Interface", "Regras de negócio")
+
+
+    Rel(notificacaoAndamentoFechamentoUseCase, rabbitmq, "Consome fila(Notificacao Andamento Fechamento)")
+    Rel(notificacaoUeFechamentosInsuficientesUseCase, rabbitmq, "Consome fila(NotificacaoUeFechamentosInsuficientes)")
+    Rel(notificacaoInicioFimPeriodoFechamentoUseCase, rabbitmq, "Consome fila(NotificacaoInicioFimPeriodoFechamento)")
+    Rel(notificacaoInicioFimPeriodoFechamentoUseCase, rabbitmq, "Publica nas filas(NotificacaoInicioPeriodoFechamentoUE, NotificacaoFimPeriodoFechamentoUE)")
+    Rel(notificacaoInicioPeriodoFechamentoUEUseCase, rabbitmq, "Consome fila(NotificacaoInicioPeriodoFechamentoUE)")
+    Rel(notificacaoFimPeriodoFechamentoUEUseCase, rabbitmq, "Consome fila(NotificacaoFimPeriodoFechamentoUE)")
+    Rel(executarConsolidacaoTurmaGeralUseCase, rabbitmq, "Consome fila(ConsolidarTurmaSync)")
+    Rel(executarConsolidacaoTurmaUseCase, rabbitmq, "Consome fila(ConsolidarTurmaTratar)")
+    Rel(executarConsolidacaoTurmaUseCase, rabbitmq, "Publica nas filas(ConsolidarTurmaConselhoClasseSync, ConsolidarTurmaFechamentoSync)")
+    Rel(executarConsolidacaoTurmaFechamentoUseCase, rabbitmq, "Consome fila(ConsolidarTurmaFechamentoSync)")
+    Rel(executarConsolidacaoTurmaFechamentoUseCase, rabbitmq, "Publica na fila(ConsolidarTurmaFechamentoComponenteTratar)")
+    Rel(executarConsolidacaoTurmaFechamentoComponenteUseCase, rabbitmq, "Consome fila(ConsolidarTurmaFechamentoComponenteTratar)")
+    Rel(notificarFechamentoReaberturaUseCase, rabbitmq, "Consome fila(NotificacaoFechamentoReabertura)")
+    Rel(notificarFechamentoReaberturaUseCase, rabbitmq, "Publica na fila(NotificacaoFechamentoReaberturaDRE)")
+
+    Lay_D(rabbitmq, notificarFechamentoReaberturaUseCase)
+    Lay_D(rabbitmq, executarConsolidacaoTurmaFechamentoComponenteUseCase)
+    Lay_D(rabbitmq, executarConsolidacaoTurmaFechamentoUseCase)
+    Lay_D(rabbitmq, executarConsolidacaoTurmaUseCase)
+    Lay_D(rabbitmq, executarConsolidacaoTurmaGeralUseCase)
+
+}
+
+
+@enduml
+

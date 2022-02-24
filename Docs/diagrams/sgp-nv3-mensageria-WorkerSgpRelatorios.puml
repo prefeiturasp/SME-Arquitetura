@@ -15,30 +15,24 @@ title SGP - Sistema de Gestão Pedagógica - Nível 3 - Worker x Mensageria x Re
 SHOW_PERSON_OUTLINE()
 LAYOUT_TOP_DOWN()
 
-System_Boundary(c2, "SME") {    
+System_Boundary(c2, "SME") {
 
-        
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
-        
-        
-         System_Boundary(sgp, "Worker SGP") {
-                
-            Component(receberRelatorioProntoUseCase, "IReceberRelatorioProntoUseCase", "Interface", "Regras de negócio")
-            Component(copiarCodigoCorrelacaoUseCase, "ICopiarCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
-            Component(inserirCodigoCorrelacaoUseCase, "IInserirCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
-            Component(rabbitDeadletterSrTratarUseCase, "IRabbitDeadletterSrTratarUseCase", "Interface", "Regras de negócio")
-            
-            
-            
-           
+
+
+        System_Boundary(sgp, "Worker SGP") {
+
+                Component(receberRelatorioProntoUseCase, "IReceberRelatorioProntoUseCase", "Interface", "Regras de negócio")
+                Component(copiarCodigoCorrelacaoUseCase, "ICopiarCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
+                Component(inserirCodigoCorrelacaoUseCase, "IInserirCodigoCorrelacaoUseCase", "Interface", "Regras de negócio")
+                Component(rabbitDeadletterSrTratarUseCase, "IRabbitDeadletterSrTratarUseCase", "Interface", "Regras de negócio")
+
         }
 
-        Rel(receberRelatorioProntoUseCase, rabbitmq, "Consome fila(Relatorios Prontos)")        
-        Rel(copiarCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(Relatorio Correlacao Copiar)")
-        Rel(inserirCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(Relatorio Correlacao Inserir)")
+        Rel(receberRelatorioProntoUseCase, rabbitmq, "Consome fila(RelatoriosProntos)")
+        Rel(copiarCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(RelatorioCorrelacaoCopiar)")
+        Rel(inserirCodigoCorrelacaoUseCase, rabbitmq, "Consome fila(RelatorioCorrelacaoInserir)")
         Rel(rabbitDeadletterSrTratarUseCase, rabbitmq, "Consome fila(RabbitSRDeadletterTratar)")
-
-        
 }
 
 

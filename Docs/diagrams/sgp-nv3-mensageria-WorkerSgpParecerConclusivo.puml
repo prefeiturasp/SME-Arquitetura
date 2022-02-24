@@ -22,18 +22,10 @@ System_Boundary(c2, "SME") {
         ContainerQueue(rabbitmq, "Mensageria", "RabbitMQ", $sprite="rabbitmq")
 
 
-        System_Boundary(sgp, "Worker SGP") {
-
-                Component(reprocessarParecerConclusivoPorDreUseCase, "IReprocessarParecerConclusivoPorDreUseCase", "Interface", "Regras de negócio")
-                Component(reprocessarParecerConclusivoPorUeUseCase, "IReprocessarParecerConclusivoPorUeUseCase", "Interface", "Regras de negócio")
-                Component(reprocessarParecerConclusivoAlunoUseCase, "IReprocessarParecerConclusivoAlunoUseCase", "Interface", "Regras de negócio")
-                Component(reprocessarParecerConclusivoAlunoUseCase, "IReprocessarParecerConclusivoAlunoUseCase", "Interface", "Regras de negócio")
-                INotificarResultadoInsatisfatorioUseCase
-                
-
-
-
-        }
+        Component(reprocessarParecerConclusivoPorDreUseCase, "IReprocessarParecerConclusivoPorDreUseCase", "Interface", "Regras de negócio")
+        Component(reprocessarParecerConclusivoPorUeUseCase, "IReprocessarParecerConclusivoPorUeUseCase", "Interface", "Regras de negócio")
+        Component(reprocessarParecerConclusivoAlunoUseCase, "IReprocessarParecerConclusivoAlunoUseCase", "Interface", "Regras de negócio")
+        Component(reprocessarParecerConclusivoAlunoUseCase, "IReprocessarParecerConclusivoAlunoUseCase", "Interface", "Regras de negócio")
 
 
         Rel(reprocessarParecerConclusivoPorDreUseCase, rabbitmq, "Consome fila(AtualizarParecerConclusivoAlunoPorDre)")
@@ -42,6 +34,8 @@ System_Boundary(c2, "SME") {
         Rel(reprocessarParecerConclusivoPorDreUseCase, rabbitmq, "Inclui na fila(AtualizarParecerConclusivoAlunoPorTurma)")
         Rel(reprocessarParecerConclusivoAlunoUseCase, rabbitmq, "Consome fila(AtualizarParecerConclusivoAluno)")
         Rel(reprocessarParecerConclusivoAlunoUseCase, rabbitmq, "Inclui na fila(ConsolidarTurmaConselhoClasseSync)")
+
+        Lay_D(rabbitmq,reprocessarParecerConclusivoAlunoUseCase )
 
 
 }
